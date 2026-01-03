@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editable Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Cairo', Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #e0f7fa 0%, #f5f5f5 100%);
+        font-size: 15px;
+        color: #222;
+      }
+      .editable-container {
+        max-width: 1100px;
+        margin: 32px auto;
+        background: #fff;
+        padding: 32px 28px 24px 28px;
+        border-radius: 18px;
+        box-shadow: 0 8px 32px 0 rgba(44, 62, 80, 0.13);
+      }
+      .editable-group {
+        margin-bottom: 32px;
+        padding: 18px 18px 10px 18px;
+        border: none;
+        border-radius: 10px;
+        background: #f7fafc;
+        box-shadow: 0 2px 8px #0001;
+      }
+      .editable-group h2 {
+        margin: 0 0 18px 0;
+        font-size: 1.35rem;
+        color: #0a6c7a;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      .editable-group h3 {
+        margin: 10px 0 6px 0;
+        font-size: 1.08rem;
+        color: #1abc9c;
+        font-weight: 600;
+      }
+      label {
+        font-weight: 500;
+        color: #333;
+        margin-top: 8px;
+        margin-bottom: 2px;
+        display: block;
+      }
+      input[type="text"],
+      input[type="number"],
+      input[type="url"],
+      textarea {
+        width: 100%;
+        padding: 10px 12px;
+        margin: 6px 0 14px 0;
+        border: 1.5px solid #e0e0e0;
+        border-radius: 7px;
+        background: #fafdff;
+        font-size: 1rem;
+        box-sizing: border-box;
+        transition: border 0.2s, box-shadow 0.2s;
+      }
+      input[type="text"]:focus,
+      input[type="number"]:focus,
+      input[type="url"]:focus,
+      textarea:focus {
+        border: 1.5px solid #1abc9c;
+        outline: none;
+        box-shadow: 0 2px 8px #1abc9c22;
+      }
+      textarea {
+        min-height: 70px;
+        resize: vertical;
+      }
+      .save-btn {
+        background: linear-gradient(90deg, #1abc9c 60%, #0a6c7a 100%);
+        color: white;
+        padding: 13px 0;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-top: 18px;
+        display: block;
+        width: 100%;
+        box-shadow: 0 2px 8px #1abc9c22;
+        transition: background 0.2s, box-shadow 0.2s;
+      }
+      .save-btn:hover {
+        background: linear-gradient(90deg, #0a6c7a 60%, #1abc9c 100%);
+        box-shadow: 0 4px 16px #1abc9c33;
+      }
+      .image-preview {
+        max-width: 140px;
+        max-height: 70px;
+        margin-top: 7px;
+        border: 1px solid #e0e0e0;
+        border-radius: 7px;
+        display: block;
+        background: #fafdff;
+      }
+      .image-preview-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 7px 0 14px 0;
+      }
+      .compact-row {
+        display: flex;
+        gap: 18px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+      .compact-row > div {
+        flex: 1 1 250px;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+      /* Carousel Section Modernization */
+      .carousel-edit-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .carousel-edit-row {
+        display: flex;
+        gap: 28px;
+      }
+      .carousel-edit-card {
+        flex: 1;
+        background: #f9fafd;
+        border-radius: 14px;
+        box-shadow: 0 2px 12px #0001;
+        padding: 22px 18px 16px 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        transition: box-shadow 0.2s, transform 0.2s;
+        border: 1.5px solid #e0e0e0;
+      }
+      .carousel-edit-card:hover {
+        box-shadow: 0 8px 32px #1abc9c22;
+        transform: translateY(-2px) scale(1.015);
+        border: 1.5px solid #1abc9c;
+      }
+      .carousel-edit-card h3 {
+        margin: 0 0 12px 0;
+        font-size: 1.13rem;
+        color: #0a6c7a;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+      .carousel-edit-card input[type="text"],
+      .carousel-edit-card textarea {
+        margin-bottom: 12px;
+        border-radius: 7px;
+        border: 1.5px solid #d0d7de;
+        background: #fff;
+        font-size: 1rem;
+        padding: 9px 12px;
+        box-sizing: border-box;
+        transition: border 0.2s;
+      }
+      .carousel-edit-card input[type="text"]:focus,
+      .carousel-edit-card textarea:focus {
+        border: 1.5px solid #1abc9c;
+        outline: none;
+      }
+      .carousel-edit-card textarea {
+        min-height: 60px;
+        resize: vertical;
+      }
+      .carousel-edit-card .image-preview-container {
+        margin-bottom: 12px;
+      }
+      @media (max-width: 900px) {
+        .carousel-edit-row {
+          flex-direction: column;
+          gap: 18px;
+        }
+      }
+      @media (max-width: 600px) {
+        .editable-container {
+          padding: 8px 2vw;
+        }
+        .carousel-edit-card {
+          padding: 12px 6px 10px 6px;
+        }
+      }
+      @media (max-width: 900px) {
+        .compact-row {
+          flex-direction: column;
+          gap: 18px;
+        }
+        .compact-row > div {
+          width: 100%;
+          min-width: unset;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <%- include("flash") %>
+    <div class="editable-container">
+      <h1 style="font-size: 1.4rem; margin-bottom: 18px; color:#0a6c7a; font-weight:700;">تعديل محتوى الصفحة الرئيسية</h1>
+
+      <form action="/admin-home" method="POST" enctype="multipart/form-data">
+        <!-- Hero Section -->
+        <div class="editable-group">
+          <h2>Hero Section</h2>
+          <label for="heroTitle">Main Title</label>
+          <input
+            type="text"
+            name="heroTitle"
+            id="heroTitle"
+            value="<%= homeData ? homeData.heroTitle : '' %>"
+          />
+
+          <label for="heroSubtitle">Subtitle</label>
+          <input
+            type="text"
+            name="heroSubtitle"
+            id="heroSubtitle"
+            value="<%= homeData ? homeData.heroSubtitle : '' %>"
+          />
+
+          <label for="heroButton1Text">Button 1 Text</label>
+          <input
+            type="text"
+            name="heroButton1Text"
+            id="heroButton1Text"
+            value="<%= homeData ? homeData.heroButton1Text : '' %>"
+          />
+
+          <label for="heroButton1Link">Button 1 Link</label>
+          <input
+            type="text"
+            name="heroButton1Link"
+            id="heroButton1Link"
+            value="<%= homeData ? homeData.heroButton1Link : '' %>"
+          />
+
+          <label for="heroButton2Text">Button 2 Text</label>
+          <input
+            type="text"
+            name="heroButton2Text"
+            id="heroButton2Text"
+            value="<%= homeData ? homeData.heroButton2Text : '' %>"
+          />
+
+          <label for="heroButton2Link">Button 2 Link</label>
+          <input
+            type="text"
+            name="heroButton2Link"
+            id="heroButton2Link"
+            value="<%= homeData ? homeData.heroButton2Link : '' %>"
+          />
+        </div>
+
+        <!-- Currency Converter Section -->
+        <div class="editable-group">
+          <h2>Currency Converter Section</h2>
+          <div class="compact-row">
+            <div>
+              <h3>Left Currency Label</h3>
+              <input
+                name="currencyLabelLeft"
+                type="text"
+                id="currencyLabelLeft"
+                value="المبلغ المحول"
+              />
+            </div>
+            <div>
+              <h3>Right Currency Label</h3>
+              <input
+                name="currencyLabelRight"
+                type="text"
+                id="currencyLabelRight"
+                value="المبلغ"
+              />
+            </div>
+          </div>
+          <div class="compact-row">
+            <div>
+              <h3>Left Currency Code</h3>
+              <input name="currencyCodeLeft" type="text" id="currencyCodeLeft" value="USD" />
+            </div>
+            <div>
+              <h3>Right Currency Code</h3>
+              <input name="currencyCodeRight" type="text" id="currencyCodeRight" value="IQD" />
+            </div>
+          </div>
+          <h3>Right Currency Placeholder</h3>
+          <input
+            name="currencyPlaceholderRight"
+            type="text"
+            id="currencyPlaceholderRight"
+            value="قيمتك المحولة"
+          />
+          <h3>Exchange Rate Text</h3>
+          <textarea name="exchangeRateText" id="exchangeRateText">
+سعر الصرف الحالي للعملة:<br />1 USD = 1300.00 IQD</textarea>
+        </div>
+
+        <!-- Carousel Section -->
+        <div class="editable-group">
+          <h2>Carousel Section</h2>
+          <div class="carousel-edit-grid">
+            <% for (let i = 1; i <= 7; i += 2) { %>
+              <div class="carousel-edit-row">
+                <% for (let j = i; j < i + 2 && j <= 7; j++) { %>
+                  <div class="carousel-edit-card">
+                    <h3>Image <%= j %></h3>
+                    <div class="image-preview-container">
+                      <input type="file" name="carouselImage<%= j %>" id="carouselImage<%= j %>" accept="image/*" />
+                    </div>
+                    <input
+                      type="text"
+                      name="carouselTitle<%= j %>"
+                      id="carouselTitle<%= j %>"
+                      placeholder="عنوان الصورة <%= ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة'][j-1] %>"
+                      value="<%= homeData ? homeData['carouselTitle'+j] || '' : '' %>"
+                    />
+                    <textarea
+                      name="carouselDesc<%= j %>"
+                      id="carouselDesc<%= j %>"
+                      placeholder="وصف الصورة <%= ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة'][j-1] %>"
+                    ><%= homeData ? homeData['carouselDesc'+j] || '' : '' %></textarea>
+                  </div>
+                <% } %>
+              </div>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Services Section -->
+        <div class="editable-group">
+          <h2>Services Section</h2>
+          <h3>Section Title</h3>
+          <input type="text" name="servicesTitle" id="servicesTitle" value="خدماتنا" />
+          <div class="compact-row">
+            <div>
+              <h3>Service 1</h3>
+              <div class="image-preview-container">
+                <input type="file" name="serviceImage1" id="serviceImage1" accept="image/*" />
+              </div>
+              <input
+                type="text"
+                name="serviceTitle1"
+                id="serviceTitle1"
+                value="خدمة التحويل"
+                placeholder="Title"
+              />
+              <textarea name="serviceDesc1" id="serviceDesc1" placeholder="Description">
+نقوم بتحويل الأموال بسرعة وكفاءة لأي مكان في العالم.</textarea>
+            </div>
+            <div>
+              <h3>Service 2</h3>
+              <div class="image-preview-container">
+                <input type="file" name="serviceImage2" id="serviceImage2" accept="image/*" />
+              </div>
+              <input
+                type="text"
+                name="serviceTitle2"
+                id="serviceTitle2"
+                value="سحب نقدي فوري"
+                placeholder="Title"
+              />
+              <textarea name="serviceDesc2" id="serviceDesc2" placeholder="Description">
+إمكانية سحب المبالغ بالدولار أو الدينار من كافة فروعنا.</textarea>
+            </div>
+          </div>
+          <div class="compact-row">
+            <div>
+              <h3>Service 3</h3>
+              <div class="image-preview-container">
+                <input type="file" name="serviceImage3" id="serviceImage3" accept="image/*" />
+              </div>
+              <input
+                type="text"
+                name="serviceTitle3"
+                id="serviceTitle3"
+                value="خدمة ويسترن يونيون"
+                placeholder="Title"
+              />
+              <textarea name="serviceDesc3" id="serviceDesc3" placeholder="Description">
+استلم أو أرسل حوالاتك بكل سهولة عبر شبكة ويسترن يونيون.</textarea>
+            </div>
+            <div>
+              <h3>Service 4</h3>
+              <div class="image-preview-container">
+                <input type="file" name="serviceImage4" id="serviceImage4" accept="image/*" />
+              </div>
+              <input
+                type="text"
+                name="serviceTitle4"
+                id="serviceTitle4"
+                value="حجز الدولار للمسافرين"
+                placeholder="Title"
+              />
+              <textarea name="serviceDesc4" id="serviceDesc4" placeholder="Description">
+وفر عملتك الصعبة للسفر بكل راحة وسهولة عبر خدمتنا الخاصة.</textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Partners Section -->
+        <div class="editable-group">
+          <h2>Partners Section</h2>
+          <h3>Section Title</h3>
+          <input type="text" name="partnersTitle" id="partnersTitle" value="تعاملاتنا:" />
+          <div class="compact-row">
+            <div>
+              <h3>Partner 1</h3>
+              <div class="image-preview-container">
+                <input type="file" name="partnerLogo1" id="partnerLogo1" accept="image/*" />
+              </div>
+              <input
+                type="text"
+                name="partnerName1"
+                id="partnerName1"
+                value="ماستر كارد النخيل"
+                placeholder="Name"
+              />
+              <input
+                type="text"
+                name="partnerDesc1"
+                id="partnerDesc1"
+                value="مصرف الرشيد"
+                placeholder="Description"
+              />
+            </div>
+            <div>
+              <h3>Partner 2</h3>
+              <div class="image-preview-container">
+                <input type="file" name="partnerLogo2" id="partnerLogo2" accept="image/*" />
+              </div>
+              <input
+                type="text"
+                name="partnerName2"
+                id="partnerName2"
+                value="زين كاش"
+                placeholder="Name"
+              />
+              <input
+                type="text"
+                name="partnerDesc2"
+                id="partnerDesc2"
+                value="محفظة العراق - زين كاش"
+                placeholder="Description"
+              />
+            </div>
+          </div>
+          <div class="compact-row">
+            <div>
+              <h3>Partner 3</h3>
+              <div class="image-preview-container">
+                <input type="file" name="partnerLogo3" id="partnerLogo3" accept="image/*" />
+              </div>
+              <input
+                type="text"
+                name="partnerName3"
+                id="partnerName3"
+                value="كي كارد"
+                placeholder="Name"
+              />
+              <input
+                type="text"
+                name="partnerDesc3"
+                id="partnerDesc3"
+                value="الشركة العالمية للبطاقة الذكية"
+                placeholder="Description"
+              />
+            </div>
+            <div>
+              <h3>Partner 4</h3>
+              <div class="image-preview-container">
+                <input type="file" name="partnerLogo4" id="partnerLogo4" accept="image/*" />
+              </div>
+              <input
+                type="text"
+                name="partnerName4"
+                id="partnerName4"
+                value="ويسترن يونيون"
+                placeholder="Name"
+              />
+              <input
+                type="text"
+                name="partnerDesc4"
+                id="partnerDesc4"
+                value="شركة الاتحاد الغربي"
+                placeholder="Description"
+              />
+            </div>
+          </div>
+        </div>
+        <button class="save-btn" id="saveButton" type="submit">حفظ جميع التغييرات</button>
+      </form>
+    </div>
+  </body>
+</html>

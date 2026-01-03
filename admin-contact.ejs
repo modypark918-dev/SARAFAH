@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <style>
+      body {
+        margin: 0;
+      }
+      @media (max-width: 768px) {
+        .temp {
+          flex-direction: column;
+          align-items: center;
+          gap: 20px !important;
+        }
+        .card {
+          width: 100%;
+          margin-bottom: 20px;
+        }
+        table {
+          font-size: 0.95rem;
+        }
+        th,
+        td {
+          padding: 8px !important;
+          font-size: 0.95rem;
+          word-break: break-word;
+          max-width: 120px;
+        }
+        td[colspan="6"] {
+          padding: 1rem !important;
+        }
+        td[style*="max-width: 300px"] {
+          max-width: 120px !important;
+          word-break: break-word !important;
+          white-space: normal !important;
+        }
+        .message-cell {
+          max-width: 120px !important;
+          word-break: break-word !important;
+          white-space: normal !important;
+          font-size: 0.93rem;
+        }
+        .admin-contact-table-wrapper {
+          overflow-x: auto;
+          width: 100%;
+        }
+        .admin-contact-table-wrapper table,
+        .admin-contact-table-wrapper thead,
+        .admin-contact-table-wrapper tbody,
+        .admin-contact-table-wrapper th,
+        .admin-contact-table-wrapper td,
+        .admin-contact-table-wrapper tr {
+          display: block;
+          width: 100%;
+        }
+        .admin-contact-table-wrapper thead {
+          display: none;
+        }
+        .admin-contact-table-wrapper tr {
+          margin-bottom: 1.7rem; /* Increased from 1.2rem for more spacing */
+          border-bottom: 18px solid #f8f8f8;
+          border-radius: 10px;
+          box-shadow: 0 2px 8px #0001;
+          background: #fff;
+        }
+        .admin-contact-table-wrapper tr:last-child {
+          border-bottom: none;
+        }
+        .admin-contact-table-wrapper td {
+          text-align: right;
+          padding: 8px 10px !important;
+          border: none;
+          position: relative;
+          font-size: 1rem;
+          max-width: 100% !important;
+          word-break: break-word !important;
+          white-space: normal !important;
+        }
+        .admin-contact-table-wrapper td::before {
+          content: attr(data-label);
+          font-weight: bold;
+          color: #18bba4;
+          display: block;
+          margin-bottom: 3px;
+          font-size: 0.93em;
+        }
+        .message-cell {
+          font-size: 0.98rem;
+          background: #f8f8f8;
+          border-radius: 6px;
+          padding: 10px !important;
+          margin-bottom: 4px;
+          max-width: 100% !important;
+        }
+      }
+      .admin-contact-table-wrapper tr {
+  margin-bottom: 1.7rem; /* This is correct */
+  border-bottom: 18px solid #f8f8f8; /* Optional visual separator */
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0001;
+  background: #fff;
+  padding: 10px; /* Add this */
+}
+
+    </style>
+    <%- include("admin-navbar") %>
+    <%-include("flash") %>
+    <div style="max-width: 900px; margin: 2rem auto; padding: 2rem 1rem">
+      <h2 style="color: #18bba4; text-align: center; margin-bottom: 2rem">
+        رسائل التواصل
+      </h2>
+      <form
+        action="/admin/<%=PASS%>/updatenum"
+        style="display: flex; align-items: center; flex-direction: column; justify-content: center;"
+        method="post"
+      >
+        <div
+          class="temp"
+          style="display: flex; gap: 50px; justify-content: space-around"
+        >
+          <div class="card">
+            <h2 style="text-align: right;">خدمة العملاء:</h2>
+            <input
+              style="font-size: 1.5rem"
+              type="text"
+              name="newwhats"
+              value="<%=whats%>"
+            />
+          </div>
+
+          <div class="card">
+            <h2 style="text-align: right;">رقم الهاتف:</h2>
+            <input
+              style="font-size: 1.5rem"
+              type="text"
+              name="newphone"
+              value="<%=phone%>"
+            />
+          </div>
+        </div>
+        <button
+          type="submit"
+          style="
+            color: white;
+            width: 50%;
+            font-size: x-large;
+            cursor: pointer;
+            background-color: #18bba4;
+          "
+        >
+          حفظ
+        </button>
+      </form>
+      <div style="overflow-x: auto; max-width: 100%">
+        <div class="admin-contact-table-wrapper">
+          <table
+            style="
+              width: 100%;
+              border-collapse: collapse;
+              background: #fff;
+              border-radius: 12px;
+              box-shadow: 0 2px 12px #0001;
+            "
+          >
+            <thead>
+              <tr style="background: #f2f2f2">
+                <th style="padding: 12px">الاسم</th>
+                <th style="padding: 12px">البريد/الهاتف</th>
+                <th style="padding: 12px">العنوان</th>
+                <th style="padding: 12px">الرسالة</th>
+                <th style="padding: 12px">تاريخ الإرسال</th>
+                <th style="padding: 12px">حذف</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (messages.length === 0) { %>
+              <tr>
+                <td colspan="6" style="text-align: center; padding: 2rem">
+                  لا توجد رسائل بعد.
+                </td>
+              </tr>
+              <% } %>
+              <% messages.forEach(msg => { %>
+              <tr>
+                <td data-label="الاسم"><%= msg.name %></td>
+                <td data-label="البريد/الهاتف"><%= msg.contact %></td>
+                <td data-label="العنوان"><%= msg.address %></td>
+                <td data-label="الرسالة" class="message-cell"><%= msg.message %></td>
+                <td data-label="تاريخ الإرسال"><%= msg.createdAt.toLocaleString("ar-EG") %></td>
+                <td data-label="حذف">
+                  <form
+                    method="POST"
+                    action="/admin/contact/delete/<%= msg._id %>?pass=<%= PASS %>"
+                    style="display: inline"
+                  >
+                    <button
+                      type="submit"
+                      onclick="return confirm('هل أنت متأكد من حذف الرسالة؟')"
+                      style="
+                        background: none;
+                        border: none;
+                        cursor: pointer;
+                        color: #e74c3c;
+                        font-size: 1.2em;
+                      "
+                    >
+                      🗑️
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

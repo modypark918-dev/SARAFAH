@@ -1,0 +1,42 @@
+{
+  "name": "el-rayan",
+  "version": "1.0.0",
+  "description": "El Rayan fullstack web application",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [],
+  "author": "Your Name",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@exortek/express-mongo-sanitize": "^1.1.0",
+    "axios": "^1.10.0",
+    "cloudinary": "^1.30.0",
+    "connect-flash": "^0.1.1",
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^16.5.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.1.0",
+    "html-sanitize": "^1.1.5",
+    "joi": "^17.13.3",
+    "mongoose": "^8.16.0",
+    "multer": "^2.0.1",
+    "multer-storage-cloudinary": "^4.0.0",
+    "node-cron": "^4.1.0",
+    "node-fetch": "^3.3.2",
+    "nodemailer": "^7.0.3",
+    "sanitize-filename": "^1.6.3",
+    "sanitize-html": "^2.17.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,163 @@
+<div class="currency-carousel-section"> <div class="converter">
+        
+        <h2>محول العملات</h2>
+         <div class="currency-label" id="labelLeft">
+            <span class="label-text"><%= homeData?.currencyLabelLeft || "المبلغ المحول" %></span>
+        </div>
+        <div class="currency-group">
+          <input
+            id="inputLeft"
+            type="number"
+            placeholder="<%= homeData?.currencyPlaceholderLeft || 'ادخل قيمة' %>"
+          />
+          
+           <div class="dropdown">
+  <div class="currency-dropdown" id="currencyDropdown">
+    <div class="selected-option" id="selectedCurrency">
+      <div class="currency-display">
+        <span class="arrow">▼</span>
+        <span class="currency-code" id="currencyCodeLeft"><%= homeData?.currencyCodeLeft || "USD" %></span>
+        <img id="flagLeft" src="https://flagcdn.com/us.svg" alt="US Flag" />
+      </div>
+    </div>
+    <ul class="dropdown-options" id="currencyOptions">
+      <% getExchangeRates.forEach(rate => { if(rate.code !== 'IQD') { %>
+    <li class="currency-option" data-currency="<%= rate.code %>" data-flag="<%= rate.flag %>">
+      <div class="currency-display">
+        <span style="font-size: 1.5em;"><%= rate.flag %></span>
+        <span><%= rate.code %></span>
+      </div>
+    </li>
+  <% } }) %>
+    </ul>
+  </div>
+</div>
+        </div>
+        <div class="switch-icon" id="switchBtn" style="cursor: pointer">↕</div>
+
+        <div class="currency-group">
+          <input
+            id="inputRight"
+            type="number"
+            placeholder="<%= homeData?.currencyPlaceholderRight || 'قيمتك المحولة' %>"
+          />
+
+          <div class="label-text" id="labelRight">
+            <span class="currency-label"><%= homeData?.currencyLabelRight || "المبلغ" %></span>
+          </span>
+          </div>
+<div class="dropdown">
+  <div class="currency-dropdown" id="currencyDropdownRight">
+    <div class="selected-option" id="selectedCurrencyRight">
+      <div class="currency-display">
+        <span class="arrow">▼</span>
+        <span class="currency-code" id="currencyCodeRight">IQD</span>
+        <img id="flagRight" src="https://flagcdn.com/iq.svg" alt="Iraq Flag" />
+      </div>
+    </div>
+    <ul class="dropdown-options" id="currencyOptionsRight">
+      <% getExchangeRates.forEach(rate => { if(rate.code !== 'IQD') { %>
+        <li class="currency-option-right" data-currency="<%= rate.code %>" data-flag="<%= rate.flag %>">
+          <div class="currency-display">
+            <span style="font-size: 1.5em;"><%= rate.flag %></span>
+            <span><%= rate.code %></span>
+          </div>
+        </li>
+      <% } }) %>
+    </ul>
+  </div>
+</div>
+
+        </div>
+        <div class="rate" id="rateText"></div>
+      </div>
+      <div class="carousel-container">
+        <!-- Carousel text above images -->
+        <div class="carousel-caption">
+          <div class="carousel-text-wrapper">
+            <div class="carousel-text-slide" id="carousel-text-0" style="display:block;">
+              <h3 style="margin:0 0 0.5rem 0; font-size:1.3rem; color:#076f69;">
+                <%= homeData?.carouselTitle1 || "عنوان الصورة الأولى" %>
+              </h3>
+              <p style="margin:0; font-size:1.1rem; color:#222;">
+                <%= homeData?.carouselDesc1 || "وصف مختصر للصورة الأولى أو أي نص تريده هنا." %>
+              </p>
+            </div>
+            <div class="carousel-text-slide" id="carousel-text-1" style="display:none;">
+              <h3 style="margin:0 0 0.5rem 0; font-size:1.3rem; color:#076f69;">
+                <%= homeData?.carouselTitle2 || "عنوان الصورة الثانية" %>
+              </h3>
+              <p style="margin:0; font-size:1.1rem; color:#222;">
+                <%= homeData?.carouselDesc2 || "وصف مختصر للصورة الثانية أو أي نص تريده هنا." %>
+              </p>
+            </div>
+            <div class="carousel-text-slide" id="carousel-text-2" style="display:none;">
+              <h3 style="margin:0 0 0.5rem 0; font-size:1.3rem; color:#076f69;">
+                <%= homeData?.carouselTitle3 || "عنوان الصورة الثالثة" %>
+              </h3>
+              <p style="margin:0; font-size:1.1rem; color:#222;">
+                <%= homeData?.carouselDesc3 || "وصف مختصر للصورة الثالثة أو أي نص تريده هنا." %>
+              </p>
+            </div>
+            <div class="carousel-text-slide" id="carousel-text-3" style="display:none;">
+              <h3 style="margin:0 0 0.5rem 0; font-size:1.3rem; color:#076f69;">
+                <%= homeData?.carouselTitle4 || "عنوان الصورة الرابعة" %>
+              </h3>
+              <p style="margin:0; font-size:1.1rem; color:#222;">
+                <%= homeData?.carouselDesc4 || "وصف مختصر للصورة الرابعة أو أي نص تريده هنا." %>
+              </p>
+            </div>
+            <div class="carousel-text-slide" id="carousel-text-4" style="display:none;">
+              <h3 style="margin:0 0 0.5rem 0; font-size:1.3rem; color:#076f69;">
+                <%= homeData?.carouselTitle5 || "عنوان الصورة الخامسة" %>
+              </h3>
+              <p style="margin:0; font-size:1.1rem; color:#222;">
+                <%= homeData?.carouselDesc5 || "وصف مختصر للصورة الخامسة أو أي نص تريده هنا." %>
+              </p>
+            </div>
+            <div class="carousel-text-slide" id="carousel-text-5" style="display:none;">
+              <h3 style="margin:0 0 0.5rem 0; font-size:1.3rem; color:#076f69;">
+                <%= homeData?.carouselTitle6 || "عنوان الصورة السادسة" %>
+              </h3>
+              <p style="margin:0; font-size:1.1rem; color:#222;">
+                <%= homeData?.carouselDesc6 || "وصف مختصر للصورة السادسة أو أي نص تريده هنا." %>
+              </p>
+            </div>
+            <div class="carousel-text-slide" id="carousel-text-6" style="display:none;">
+              <h3 style="margin:0 0 0.5rem 0; font-size:1.3rem; color:#076f69;">
+                <%= homeData?.carouselTitle7 || "عنوان الصورة السابعة" %>
+              </h3>
+              <p style="margin:0; font-size:1.1rem; color:#222;">
+                <%= homeData?.carouselDesc7 || "وصف مختصر للصورة السابعة أو أي نص تريده هنا." %>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="swiper mySwiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <img src="<%= homeData?.carouselImage1 || '/images/img1.jpeg' %>" alt="card img" />
+            </div>
+            <div class="swiper-slide">
+              <img src="<%= homeData?.carouselImage2 || '/images/img2.jpeg' %>" alt="" />
+            </div>
+            <div class="swiper-slide">
+              <img src="<%= homeData?.carouselImage3 || '/images/img3.jpeg' %>" alt="" />
+            </div>
+            <div class="swiper-slide">
+              <img src="<%= homeData?.carouselImage4 || '/images/img4.jpeg' %>" alt="" />
+            </div>
+            <div class="swiper-slide">
+              <img src="<%= homeData?.carouselImage5 || '/images/img5.jpeg' %>" alt="" />
+            </div>
+            <div class="swiper-slide">
+              <img src="<%= homeData?.carouselImage6 || '/images/img6.jpeg' %>" alt="" />
+            </div>
+            <div class="swiper-slide">
+              <img src="<%= homeData?.carouselImage7 || '/images/img7.jpeg' %>" alt="" />
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </div>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تعديل إيصال الحجز</title>
+  <style>
+    body { font-family: 'Cairo', sans-serif; background: #f9f9f9; padding: 40px; color: #000; }
+    .edit-container { max-width: 600px; margin: auto; background: #fff; border-radius: 12px; padding: 30px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+    h1 { text-align: center; margin-bottom: 30px; color: #333; }
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-weight: bold; margin-bottom: 6px; }
+    input[type="text"], textarea { width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 1rem; }
+    textarea { min-height: 50px; }
+    button { display: block; margin: 30px auto 0; padding: 12px 40px; font-size: 1rem; border: none; border-radius: 6px; background: #18bba4; color: white; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="edit-container">
+    <h1>تعديل إيصال الحجز</h1>
+    <form action="/admin/western-receipt" method="POST">
+      <div class="form-group">
+        <label>عنوان الإيصال</label>
+        <input type="text" name="title" value="<%= receipt?.title || '' %>">
+      </div>
+      <div class="form-group">
+        <label>اسم المرسل</label>
+        <input type="text" name="senderNameLabel" value="<%= receipt?.senderNameLabel || '' %>">
+      </div>
+      <div class="form-group">
+        <label>رقم الحجز</label>
+        <input type="text" name="reservationNumberLabel" value="<%= receipt?.reservationNumberLabel || '' %>">
+      </div>
+      <div class="form-group">
+        <label>التاريخ</label>
+        <input type="text" name="dateLabel" value="<%= receipt?.dateLabel || '' %>">
+      </div>
+      <div class="form-group">
+        <label>طريقة الدفع</label>
+        <input type="text" name="methodLabel" value="<%= receipt?.methodLabel || '' %>">
+      </div>
+      <div class="form-group">
+        <label>بلد الوجهة</label>
+        <input type="text" name="toCountryLabel" value="<%= receipt?.toCountryLabel || '' %>">
+      </div>
+      <div class="form-group">
+        <label>المبلغ</label>
+        <input type="text" name="amountLabel" value="<%= receipt?.amountLabel || '' %>">
+      </div>
+      <div class="form-group">
+        <label>الهاتف</label>
+        <input type="text" name="phoneLabel" value="<%= receipt?.phoneLabel || '' %>">
+      </div>
+      <div class="form-group">
+        <label>ملاحظة 1</label>
+        <textarea name="note1"><%= receipt?.note1 || '' %></textarea>
+      </div>
+      <div class="form-group">
+        <label>ملاحظة 2</label>
+        <textarea name="note2"><%= receipt?.note2 || '' %></textarea>
+      </div>
+      <button type="submit">حفظ التعديلات</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تأكيد طلب الحوالة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      margin: 0;
+      size: A4 portrait;
+    }
+    html,
+    body {
+      box-sizing: border-box;
+      width: 100%;
+      height: 100%;
+    }
+    *,
+    *:before,
+    *:after {
+      box-sizing: inherit;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #f8f9fa !important;
+      color: #222 !important;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      flex-direction: column-reverse;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .order-modal {
+      background: #224a58 !important;
+      color: #ffffff !important;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 12px;
+      padding: 24px 24px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      font-size: 13.5px;
+      animation: slideUp 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      margin: 30px 0;
+      position: relative;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .confirmation-badge {
+      background: #18bba4 !important;
+      color: #fff !important;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 8px;
+      padding: 10px 0;
+      text-align: center;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .order-modal > .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 4px;
+      min-height: 32px;
+      gap: 8px;
+    }
+    .order-modal .row:last-of-type {
+      border-bottom: none;
+    }
+    .label {
+      font-weight: 500;
+      color: #e0e0e0 !important;
+      min-width: 80px;
+      text-align: right;
+      flex-shrink: 0;
+      margin-left: 10px;
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding: 0;
+    }
+    .value {
+      direction: ltr;
+      color: #ffffff !important;
+      text-align: left;
+      word-break: break-word;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding: 0;
+    }
+    .value.highlight {
+      color: #73cebf !important;
+      font-weight: 600;
+    }
+    .text-note {
+      color: #80e0d0 !important;
+      font-size: 0.75rem;
+      line-height: 1.5;
+      margin-top: 8px;
+      display: flex;
+      align-items: flex-start;
+      text-align: right;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .text-note .dot-icon {
+      color: #80e0d0 !important;
+      font-size: 0.85em;
+      margin-left: 8px;
+      flex-shrink: 0;
+      padding-top: 2px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    @keyframes slideUp {
+      from {
+        opacity: 0.8;
+        transform: translateY(30px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    @media (max-width: 576px) {
+      .order-modal {
+        max-width: 92%;
+        padding: 15px;
+        font-size: 13px;
+        gap: 4px;
+      }
+      .label {
+        min-width: 75px;
+        font-size: 0.9em;
+      }
+      .value {
+        font-size: 0.9em;
+      }
+      .order-modal > .row {
+        padding: 6px 2px;
+      }
+      .text-note {
+        font-size: 0.75rem;
+      }
+    }
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        width: 100%;
+        height: 100%;
+      }
+      .order-modal {
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        border-radius: 0 !important;
+        page-break-inside: avoid;
+        background: #224a58 !important;
+        color: #fff !important;
+        max-width: 420px !important;
+        padding: 24px 24px 32px 24px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .confirmation-badge,
+      .text-note,
+      .dot-icon {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-btn {
+        display: none !important;
+      }
+    }
+    .print-btn {
+      display: block;
+      margin: 0 auto 18px auto;
+      background: #18bba4;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 10px 28px;
+      font-size: 1.1rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .print-btn:hover {
+      background: #0c7c59;
+    }
+  </style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">تحميل/حفظ PDF</button>
+  <div class="order-modal">
+    <div class="confirmation-badge">تم تأكيد الحجز</div>
+    <div class="row">
+      <div class="label">الاسم:</div>
+      <div class="value"><%= order.sender_name || "" %></div>
+    </div>
+    <div class="row">
+      <div class="label">رقم الحجز:</div>
+      <div class="value highlight"><%= order.reservation_number || "0" %></div>
+    </div>
+    <div class="row">
+      <div class="label">التاريخ:</div>
+      <div class="value highlight"><%= order.createdDateArabic || "" %></div>
+    </div>
+    <div class="row">
+      <div class="label">الحالة:</div>
+      <div class="value"><%= order.state || "" %></div>
+    </div>
+    <div class="row">
+      <div class="label">الدولة المرسل منها:</div>
+      <div class="value"><%= order.sender_country || "" %></div>
+    </div>
+    <div class="row">
+      <div class="label">الدولة المرسل إليها:</div>
+      <div class="value"><%= order.reciever_country || "" %></div>
+    </div>
+    <div class="row">
+      <div class="label">المبلغ:</div>
+      <div class="value highlight"><%= order.amount || "" %></div>
+    </div>
+    <div class="row">
+      <div class="label">الهاتف:</div>
+      <div class="value"><%= order.phoneNumber || "" %></div>
+    </div>
+    <div class="row">
+      <div class="label">طريقة الدفع:</div>
+      <div class="value"><%= order.paying_method || "" %></div>
+    </div>
+    <div class="row">
+      <div class="label">اسم المستلم:</div>
+      <div class="value"><%= order.reciever_name || "" %></div>
+    </div>
+
+    <div class="text-note mt-2">
+      <span class="dot-icon">🟢</span> يعتبر الحجز ملغي في حال عدم حضور الشخص في نفس اليوم.
+    </div>
+    <div class="text-note">
+      <span class="dot-icon">🟢</span> الرجاء الالتزام بالحضور وفقا لرقم الحجز
+    </div>
+  </div>
+</body>
+</html>

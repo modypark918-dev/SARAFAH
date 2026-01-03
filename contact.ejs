@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>شريط التنقل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <style>
+      .buttons {
+        display: flex;
+        gap: 12px;
+      }
+
+      .buttons button {
+        background-color: #18bba4;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        font-size: 18px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      .buttons .reset {
+        background-color: white;
+        color: #18bba4;
+        border: 1px solid #18bba4;
+      }
+
+      .dropdowns {
+        display: flex;
+        gap: 18px;
+        padding: 0 4rem 2rem;
+        flex-wrap: wrap;
+      }
+
+      .dropdowns select {
+        appearance: none;
+        padding: 12px 36px 12px 16px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 18px;
+        background: white
+          url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/sprites/solid.svg")
+          no-repeat left 10px center;
+        background-size: 16px;
+      }
+
+      .dropdown-container {
+        position: relative;
+        display: inline-block;
+      }
+
+      .contact {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      p {
+        font-size: 16px;
+      }
+
+      h1 {
+        margin-right: 130px;
+        margin-top: 50px;
+        color: #18bba4;
+      }
+
+      @media (max-width: 768px) {
+        .icon {
+          position: absolute;
+          right: 1.5rem;
+          top: 50%;
+          transform: translateY(-50%);
+        }
+
+        .contact {
+          flex-direction: column;
+          align-items: center;
+          gap: 30px;
+          padding: 2rem 1rem;
+        }
+
+        .card {
+          width: 100%;
+          max-width: 400px;
+          text-align: center;
+          display: flex;
+          align-items: center;
+        }
+
+        #sidebar-toggle:checked ~ .sidebar {
+          transform: translateX(0);
+        }
+
+        #sidebar-toggle:checked ~ .backdrop {
+          opacity: 1;
+          pointer-events: auto;
+        }
+      }
+      .contact-form {
+        direction: rtl;
+        padding: 0 20px;
+        text-align: right;
+        font-family: "Inter", sans-serif;
+        display: flex;
+        gap: 20px;
+        /* Fix here: */
+        margin: 50px 0;
+      }
+
+      .contact-form h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      form {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+
+      label {
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 25px;
+        outline: none;
+        transition: border-color 0.3s;
+      }
+
+      textarea {
+        border-radius: 12px;
+        resize: vertical;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: #18bba4;
+      }
+
+      button {
+        margin-top: 1rem;
+        background-color: #18bba4;
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width: 40%;
+      }
+
+      button:hover {
+        background-color: #149e8c;
+      }
+      #map {
+          z-index: 50 !important;
+
+      }
+      /* 📱 Center on small screens */
+      @media (max-width: 768px) {
+        .contact-form {
+          margin: auto;
+          padding: 2rem 1rem;
+          text-align: center;
+          flex-direction: column;
+        }
+        #map {
+          width: 100% !important;
+        }
+        .contact-form form {
+          text-align: right;
+        }
+
+        .contact-form h2 {
+          text-align: center;
+        }
+      }
+      .loader-animation {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      #loading-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.85);
+        z-index: 99999;
+        align-items: center;
+        justify-content: center;
+      }
+      .spinner {
+        border: 6px solid #eee;
+        border-top: 6px solid #079270;
+        border-radius: 50%;
+        width: 54px;
+        height: 54px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <%-include("navbar")%>
+
+    <header>
+      <%-include("flash")%>
+      <h1>تواصل معنا</h1>
+      <div class="contact">
+        <div class="card">
+          <a
+            href="https://wa.me/<%=whats%>"
+            target="_blank"
+            class="whatsapp-float"
+            style="color: #149e8c;font-size: 3rem;"
+            aria-label="تواصل واتساب"
+          >
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <h2>خدمة العملاء:</h2>
+          <p><%=whats%></p>
+        </div>
+
+        <div class="card">
+          <img src="/images/ContactUs_call-incoming_Icon.svg" alt="" />
+          <h2>رقم الهاتف:</h2>
+          <p><%=phone%></p>
+        </div>
+        <div class="card">
+          <img src="/images/ContactUs_sms_Icon.svg" alt="" />
+          <h2>البريد الإلكتروني</h2>
+          <p>support@rayyan-ex.iq</p>
+        </div>
+        <!-- <div class="card">
+          <img src="/images/ContactUs_location_Icon.svg" alt="" />
+          <h2>مكان العمل</h2>
+          <p class="last">
+            العراق، النجف، حي الفرات، شارع الغدير مجاور كلية الإدارة والاقتصاد
+          </p>
+        </div> -->
+      </div>
+    </header>
+    <section class="contact-form">
+      <form action="/contact" method="post" id="contactForm">
+        <h2>ارسل لنا رسالة</h2>
+
+        <label for="name">اسمك الكامل</label>
+        <input type="text" id="name" name="name" placeholder="الاسم" required />
+
+        <label for="contact">البريد الإلكتروني او رقم الهاتف</label>
+        <input
+          type="text"
+          id="contact"
+          name="contact"
+          placeholder="example@mail.com / +96407801133333"
+          required
+        />
+
+        <label for="subject">عنوان</label>
+        <input
+          type="text"
+          id="subject"
+          name="address"
+          placeholder="عنوان"
+          required
+        />
+
+        <label for="message">الرسالة</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="6"
+          placeholder="اضف محتوى الرسالة هنا"
+          style="resize: none"
+          required
+        ></textarea>
+
+        <button type="submit">ارسل الرسالة</button>
+      </form>
+      <div
+        id="map"
+        style="width: 50%; max-height:50%; margin: 0 !important"
+      ></div>
+    </section>
+
+    <!-- Loading overlay -->
+    <div
+      id="loading-overlay"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.85);
+        z-index: 99999;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div class="loader-animation">
+        <div class="spinner"></div>
+        <div style="margin-top: 18px; font-size: 1.2em; color: #079270">
+          جاري الإرسال...
+        </div>
+      </div>
+    </div>
+
+    <%- include("footer")%>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <script>
+
+      const lat = "33.3128";
+      const long = "44.3615";
+      const map = L.map("map").setView([lat, long], 13);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(
+        map
+      );
+      L.marker([lat, long]).addTo(map).bindPopup("our location");
+    </script>
+    <script>
+      // Loading overlay for contact form
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function () {
+          document.getElementById("loading-overlay").style.display = "flex";
+        });
+    </script>
+  </body>
+</html>

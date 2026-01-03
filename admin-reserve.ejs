@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحرير نموذج الحجز</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f7fa 0%, #f5f5f5 100%);
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+    .editable-container {
+      max-width: 900px;
+      margin: 32px auto;
+      background: #fff;
+      padding: 32px 28px 24px 28px;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px 0 rgba(44, 62, 80, 0.13);
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+      color: #0a6c7a;
+      font-weight: 700;
+    }
+    .editable-group {
+      margin-bottom: 32px;
+      padding: 18px 18px 10px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #f7fafc;
+      box-shadow: 0 2px 8px #0001;
+    }
+    .editable-group h2 {
+      margin: 0 0 18px 0;
+      font-size: 1.35rem;
+      color: #0a6c7a;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    label {
+      font-weight: 500;
+      color: #1abc9c;
+      margin-top: 8px;
+      margin-bottom: 2px;
+      display: block;
+      font-size: 1.02rem;
+    }
+    input[type="text"],
+    textarea,
+    select,
+    input[type="color"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 6px 0 14px 0;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 7px;
+      background: #fafdff;
+      font-size: 1rem;
+      box-sizing: border-box;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus,
+    input[type="color"]:focus {
+      border: 1.5px solid #1abc9c;
+      outline: none;
+      box-shadow: 0 2px 8px #1abc9c22;
+    }
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .save-btn {
+      background: linear-gradient(90deg, #1abc9c 60%, #0a6c7a 100%);
+      color: white;
+      padding: 13px 0;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 18px;
+      display: block;
+      width: 100%;
+      box-shadow: 0 2px 8px #1abc9c22;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .save-btn:hover {
+      background: linear-gradient(90deg, #0a6c7a 60%, #1abc9c 100%);
+      box-shadow: 0 4px 16px #1abc9c33;
+    }
+    .image-preview {
+      max-width: 140px;
+      max-height: 70px;
+      margin-top: 7px;
+      border: 1px solid #e0e0e0;
+      border-radius: 7px;
+      display: block;
+      background: #fafdff;
+    }
+    .image-preview-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 7px 0 14px 0;
+    }
+    @media (max-width: 700px) {
+      .editable-container {
+        padding: 12px 2vw;
+      }
+      .editable-group {
+        padding: 10px 4vw 6px 4vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="editable-container">
+    <%- include("flash") %>
+    <form action="/admin/reserve" method="POST" enctype="multipart/form-data">
+      <h1>تحرير نموذج حجز الدولار للمسافرين</h1>
+      <div class="editable-group">
+        <h2>العناوين والنصوص العامة</h2>
+        <label>عنوان الصفحة</label>
+        <input type="text" name="pageTitle" value="<%= reserveData?.pageTitle || 'الشروط والأحكام' %>">
+        <label>عنوان الخطوة الأولى</label>
+        <input type="text" name="step1Title" value="<%= reserveData?.step1Title || 'الشروط والأحكام' %>">
+        <label>عنوان الخطوة الثانية</label>
+        <input type="text" name="step2Title" value="<%= reserveData?.step2Title || 'تفاصيل الحجز' %>">
+        <label>نص الموافقة على الشروط</label>
+        <input type="text" name="agreeLabel" value="<%= reserveData?.agreeLabel || 'قرأت كافة الشروط والأحكام وأوافق عليها' %>">
+        <label>مقدمة الشروط</label>
+        <input type="text" name="termsIntro" value="<%= reserveData?.termsIntro || 'قبل البدء بتقديم استمارة حجز بيع الدولار للمسافرين، يرجى مراعاة ما يلي:' %>">
+        <label>قائمة الشروط (كل شرط بسطر)</label>
+        <textarea name="termsList"><%= (reserveData?.termsList || [
+          'إرفاق صورة جواز السفر - إرفاق صورة تذكرة السفر',
+          'يستطيع المسافر أن يختار المحافظة والمنطقة التي يرغب من خلالها',
+          'يكون عمر المسافر يتجاوز 18 سنة، لا يمكن إعطاء حصة لمن يقل عمره عن 18 سنة',
+          'الدول المحظورة لبيع المزاد'
+        ]).join('\n') %></textarea>
+        <label>الدول المحظورة (كل دولة بسطر)</label>
+        <textarea name="bannedCountries"><%= (reserveData?.bannedCountries || [
+          'اليمن','ليبيا','روسيا','نيجيريا','أفغانستان','كوريا الشمالية','بيلاروسيا'
+        ]).join('\n') %></textarea>
+        <label>نص التحذير</label>
+        <input type="text" name="warningText" value="<%= reserveData?.warningText || 'يجب اكمال الدفع وأخذ صورة للدفع وإرفاق الصورة في الخانة الأخيرة واتمام الحجز بعد ملئ معلوماتك' %>">
+      </div>
+      <div class="editable-group">
+        <h2>حقول النموذج</h2>
+        <label>عنوان حقل المبلغ</label>
+        <input type="text" name="amountLabel" value="<%= reserveData?.amountLabel || 'حدد المبلغ' %>">
+        <label>عنوان حقل الحاج</label>
+        <input type="text" name="pilgrimLabel" value="<%= reserveData?.pilgrimLabel || 'هل انت من حجاج بيت الله' %>">
+        <label>عنوان نوع السفر</label>
+        <input type="text" name="travelTypeLabel" value="<%= reserveData?.travelTypeLabel || 'نوع السفر' %>">
+        <label>خيارات أماكن الاستلام (كل خيار بسطر)</label>
+<textarea name="receive_location"><%= (reserveData?.receive_location || [
+  'مطار السليمانية','مطار كركوك','المنافذ الحدودية','مطار بغداد الدولي','مطار البصرة','مطار النجف'
+]).join('\n') %></textarea>
+        <label>عنوان رفع التذكرة</label>
+        <input type="text" name="ticketUploadLabel" value="<%= reserveData?.ticketUploadLabel || 'ارفاق صورة تذكرة السفر' %>">
+        <label>عنوان مكان الاستلام</label>
+        <input type="text" name="receiveLocationLabel" value="<%= reserveData?.receiveLocationLabel || 'حدد مكان استلام الدولار' %>">
+        <label>عنوان الهاتف</label>
+        <input type="text" name="phoneLabel" value="<%= reserveData?.phoneLabel || 'رقم الهاتف' %>">
+        <label>عنوان تاريخ السفر</label>
+        <input type="text" name="travelDateLabel" value="<%= reserveData?.travelDateLabel || 'تاريخ السفر' %>">
+        <label>عنوان جهة السفر</label>
+        <input type="text" name="travelDestinationLabel" value="<%= reserveData?.travelDestinationLabel || 'جهة السفر' %>">
+        <label>عنوان طريقة الدفع</label>
+        <input type="text" name="paymentMethodLabel" value="<%= reserveData?.paymentMethodLabel || 'كيف ستدفع لنا' %>">
+        <label>خيارات طريقة الدفع (كل خيار بسطر)</label>
+        <textarea name="paymentMethodOptions"><%= (reserveData?.paymentMethodOptions || [
+          'اسيا حوالة','وكالة تحويل','دفع مباشر','اخرى'
+        ]).join('\n') %></textarea>
+        <label>عنوان الغرض من الشراء</label>
+        <input type="text" name="reasonLabel" value="<%= reserveData?.reasonLabel || 'الغرض من شراء الدولار' %>">
+        <label>خيارات الغرض (كل خيار بسطر)</label>
+        <textarea name="reasonOptions"><%= (reserveData?.reasonOptions || [
+          'لغرض السياحه','لغرض العلاج'
+        ]).join('\n') %></textarea>
+        <label>عنوان رفع الجواز</label>
+        <input type="text" name="passportUploadLabel" value="<%= reserveData?.passportUploadLabel || 'ارفاق صورة جواز السفر' %>">
+        <label>نص زر الإرسال</label>
+        <input type="text" name="submitButtonText" value="<%= reserveData?.submitButtonText || 'ارسال الطلب' %>">
+        <label>عنوان حقل الاسم</label>
+        <input type="text" name="nameLabel" value="<%= reserveData?.nameLabel || 'الاسم الكامل' %>">
+      </div>
+      <div class="editable-group">
+        <h2>خيارات التصميم</h2>
+        <label>لون التمييز</label>
+        <input type="color" name="accentColor" value="<%= reserveData?.accentColor || '#1abc9c' %>">
+        <label>لون النص الأساسي</label>
+        <input type="color" name="textColor" value="<%= reserveData?.textColor || '#333333' %>">
+        <label>لون الخلفية</label>
+        <input type="color" name="backgroundColor" value="<%= reserveData?.backgroundColor || '#ffffff' %>">
+      </div>
+      <div class="editable-group">
+        <h2>صور طرق الدفع</h2>
+        <div class="form-group">
+          <label>صورة ماستر كارد</label>
+          <input type="file" name="masterImage" accept="image/*">
+          <% if (reserveData?.paymentImages?.master) { %>
+            <img class="image-preview" src="<%= reserveData.paymentImages.master %>">
+            <input type="hidden" name="masterImageOld" value="<%= reserveData.paymentImages.master %>">
+          <% } %>
+        </div>
+        <div class="form-group">
+          <label>صورة FIB</label>
+          <input type="file" name="fibImage" accept="image/*">
+          <% if (reserveData?.paymentImages?.fib) { %>
+            <img class="image-preview" src="<%= reserveData.paymentImages.fib %>">
+            <input type="hidden" name="fibImageOld" value="<%= reserveData.paymentImages.fib %>">
+          <% } %>
+        </div>
+        <div class="form-group">
+          <label>صورة زين كاش</label>
+          <input type="file" name="zainImage" accept="image/*">
+          <% if (reserveData?.paymentImages?.zain) { %>
+            <img class="image-preview" src="<%= reserveData.paymentImages.zain %>">
+            <input type="hidden" name="zainImageOld" value="<%= reserveData.paymentImages.zain %>">
+          <% } %>
+        </div>
+      </div>
+      <button type="submit" class="save-btn">حفظ جميع التغييرات</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نموذج تحرير التحويل</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Cairo", Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #e0f7fa 0%, #f5f5f5 100%);
+        font-size: 15px;
+        color: #222;
+      }
+      .editable-container {
+        max-width: 900px;
+        margin: 32px auto;
+        background: #fff;
+        padding: 32px 28px 24px 28px;
+        border-radius: 18px;
+        box-shadow: 0 8px 32px 0 rgba(44, 62, 80, 0.13);
+      }
+      h1 {
+        font-size: 1.4rem;
+        margin-bottom: 18px;
+        color: #0a6c7a;
+        font-weight: 700;
+      }
+      .editable-group {
+        margin-bottom: 32px;
+        padding: 18px 18px 10px 18px;
+        border: none;
+        border-radius: 10px;
+        background: #f7fafc;
+        box-shadow: 0 2px 8px #0001;
+      }
+      .editable-group h2 {
+        margin: 0 0 18px 0;
+        font-size: 1.35rem;
+        color: #0a6c7a;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      .editable-group h3 {
+        margin: 10px 0 6px 0;
+        font-size: 1.08rem;
+        color: #1abc9c;
+        font-weight: 600;
+      }
+      label,
+      h4 {
+        font-weight: 500;
+        color: #333;
+        margin-top: 8px;
+        margin-bottom: 2px;
+        display: block;
+      }
+      input[type="text"],
+      input[type="number"],
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        margin: 6px 0 14px 0;
+        border: 1.5px solid #e0e0e0;
+        border-radius: 7px;
+        background: #fafdff;
+        font-size: 1rem;
+        box-sizing: border-box;
+        transition: border 0.2s, box-shadow 0.2s;
+      }
+      input[type="text"]:focus,
+      input[type="number"]:focus,
+      textarea:focus,
+      select:focus {
+        border: 1.5px solid #1abc9c;
+        outline: none;
+        box-shadow: 0 2px 8px #1abc9c22;
+      }
+      textarea {
+        min-height: 70px;
+        resize: vertical;
+      }
+      .save-btn {
+        background: linear-gradient(90deg, #1abc9c 60%, #0a6c7a 100%);
+        color: white;
+        padding: 13px 0;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-top: 18px;
+        display: block;
+        width: 100%;
+        box-shadow: 0 2px 8px #1abc9c22;
+        transition: background 0.2s, box-shadow 0.2s;
+      }
+      .save-btn:hover {
+        background: linear-gradient(90deg, #0a6c7a 60%, #1abc9c 100%);
+        box-shadow: 0 4px 16px #1abc9c33;
+      }
+      .image-preview {
+        max-width: 140px;
+        max-height: 70px;
+        margin-top: 7px;
+        border: 1px solid #e0e0e0;
+        border-radius: 7px;
+        display: block;
+        background: #fafdff;
+      }
+      .image-preview-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 7px 0 14px 0;
+      }
+      .compact-row {
+        display: flex;
+        gap: 18px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+      .compact-row > div {
+        flex: 1 1 250px;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+      @media (max-width: 900px) {
+        .compact-row {
+          flex-direction: column;
+          gap: 18px;
+        }
+        .compact-row > div {
+          width: 100%;
+          min-width: unset;
+        }
+      }
+      .checkbox-editable {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="editable-container">
+      <%-include("flash")%>
+      <form action="/admin/western" method="POST" enctype="multipart/form-data">
+        <h1>تحرير نموذج التحويل</h1>
+        <!-- Form Fields Section -->
+        <div class="editable-group">
+          <h2>حقول النموذج</h2>
+          <h3>عنوان حقل اسم المرسل</h3>
+          <input
+            type="text"
+            name="senderNameLabel"
+            id="senderNameLabel"
+            value="<%= westernData?.senderNameLabel || 'اسم المرسل' %>"
+          />
+          <h3>عنوان حقل اسم المستلم</h3>
+          <input
+            type="text"
+            name="receiverNameLabel"
+            id="receiverNameLabel"
+            value="<%= westernData?.receiverNameLabel || 'اسم المستلم' %>"
+          />
+          <h3>عنوان حقل دولة المرسل</h3>
+          <input
+            type="text"
+            name="senderCountryLabel"
+            id="senderCountryLabel"
+            value="<%= westernData?.senderCountryLabel || 'الدولة والمنطقة المرسل منها' %>"
+          />
+          <h3>عنوان حقل دولة المستلم</h3>
+          <input
+            type="text"
+            name="receiverCountryLabel"
+            id="receiverCountryLabel"
+            value="<%= westernData?.receiverCountryLabel || 'الدولة والمنطقة المرسل إليها' %>"
+          />
+          <h3>عنوان حقل رقم الهاتف</h3>
+          <input
+            type="text"
+            name="phoneLabel"
+            id="phoneLabel"
+            value="<%= westernData?.phoneLabel || 'رقم الهاتف' %>"
+          />
+          <h3>عنوان حقل المبلغ</h3>
+          <input
+            type="text"
+            name="amountLabel"
+            id="amountLabel"
+            value="<%= westernData?.amountLabel || 'المبلغ (اقل مبلع هو 1000 دولار)' %>"
+          />
+          <h3>نص اتفاقية الرسوم</h3>
+          <input
+            type="text"
+            name="feeAgreementText"
+            id="feeAgreementText"
+            value="<%= westernData?.feeAgreementText || 'رسوم خدمة تحويل الأموال 2%' %>"
+          />
+          <h3>عنوان حقل طريقة الدفع</h3>
+          <input
+            type="text"
+            name="paymentMethodLabel"
+            id="paymentMethodLabel"
+            value="<%= westernData?.paymentMethodLabel || 'كيف ستدفع؟' %>"
+          />
+          <h3>خيارات طريقة الدفع</h3>
+          <textarea name="paymentOptions" id="paymentOptions">
+<%= (westernData?.paymentOptions || ['ماستر كارد الرافدين','مصرف العراق الأول FIB','زين كاش']).join('\n') %></textarea
+          >
+          <h3>صور طرق الدفع</h3>
+          <div class="compact-row">
+            <div>
+              <h4>صورة ماستر كارد</h4>
+              <input
+                type="file"
+                name="masterImage"
+                id="masterImage"
+                accept="image/*"
+              />
+              <% if (westernData?.paymentImages?.master) { %>
+              <input
+                type="hidden"
+                name="masterImageOld"
+                value="<%= westernData.paymentImages.master %>"
+              />
+              <img
+                class="image-preview"
+                id="masterPreview"
+                src="<%= westernData.paymentImages.master %>"
+              />
+              <% } else { %>
+              <img
+                class="image-preview"
+                id="masterPreview"
+                style="display: none"
+              />
+              <% } %>
+            </div>
+            <div>
+              <h4>صورة FIB</h4>
+              <input
+                type="file"
+                name="fibImage"
+                id="fibImage"
+                accept="image/*"
+              />
+              <% if (westernData?.paymentImages?.fib) { %>
+              <input
+                type="hidden"
+                name="fibImageOld"
+                value="<%= westernData.paymentImages.fib %>"
+              />
+              <img
+                class="image-preview"
+                id="fibPreview"
+                src="<%= westernData.paymentImages.fib %>"
+              />
+              <% } else { %>
+              <img
+                class="image-preview"
+                id="fibPreview"
+                style="display: none"
+              />
+              <% } %>
+            </div>
+            <div>
+              <h4>صورة زين كاش</h4>
+              <input
+                type="file"
+                name="zainImage"
+                id="zainImage"
+                accept="image/*"
+              />
+              <% if (westernData?.paymentImages?.zain) { %>
+              <input
+                type="hidden"
+                name="zainImageOld"
+                value="<%= westernData.paymentImages.zain %>"
+              />
+              <img
+                class="image-preview"
+                id="zainPreview"
+                src="<%= westernData.paymentImages.zain %>"
+              />
+              <% } else { %>
+              <img
+                class="image-preview"
+                id="zainPreview"
+                style="display: none"
+              />
+              <% } %>
+            </div>
+          </div>
+          <h3>عنوان حقل إثبات الهوية</h3>
+          <input
+            type="text"
+            name="idProofLabel"
+            id="idProofLabel"
+            value="<%= westernData?.idProofLabel || 'ارفق صورة إثبات الهوية' %>"
+          />
+          <input
+            type="text"
+            name="idProofLabel2"
+            id="idProofLabel"
+            value="<%= westernData?.idProofLabel2 || 'ارفق صورة إثبات الهوية' %>"
+          />
+          <h3>عنوان حقل إيصال التحويل</h3>
+          <input
+            type="text"
+            name="receiptLabel"
+            id="receiptLabel"
+            value="<%= westernData?.receiptLabel || 'ارفق إيصال التحويل' %>"
+          />
+          <h3>نص زر الإرسال</h3>
+          <input
+            type="text"
+            name="submitButtonText"
+            id="submitButtonText"
+            value="<%= westernData?.submitButtonText || 'ارسل ←' %>"
+          />
+        </div>
+        <!-- Instructions Section -->
+        <div class="editable-group">
+          <h2>قسم التعليمات</h2>
+          <h3>عنوان التعليمات</h3>
+          <input
+            type="text"
+            name="instructionsTitle"
+            id="instructionsTitle"
+            value="<%= westernData?.instructionsTitle || 'تعليمات التحويل' %>"
+          />
+          <h3>نقاط التعليمات</h3>
+          <textarea name="instructionsPoints" id="instructionsPoints">
+<%= (westernData?.instructionsPoints || [
+                '1. دفع المبلغ عبر حسابنا',
+                '2. تقديم طلب عبر ملء المعلومات، وفي الخلفية قم بإرفاق صورة إثبات التحويل',
+                '3. الاتصال معنا عبر واتساب ومشاركة إيصال التحويل'
+            ]).join('\n') %></textarea
+          >
+          <h3>معلومات الاتصال</h3>
+          <input
+            type="text"
+            name="contactInfo"
+            id="contactInfo"
+            value="<%= westernData?.contactInfo || 'ماستر كارد الرافدين: تواصل معنا عبر واتساب: 07853140606' %>"
+          />
+        </div>
+        <!-- Style Options -->
+        <div class="editable-group">
+          <h2>خيارات التصميم</h2>
+          <h3>لون التمييز</h3>
+          <input
+            type="color"
+            name="accentColor"
+            id="accentColor"
+            value="<%= westernData?.accentColor || '#009975' %>"
+          />
+          <h3>لون النص الأساسي</h3>
+          <input
+            type="color"
+            name="textColor"
+            id="textColor"
+            value="<%= westernData?.textColor || '#333333' %>"
+          />
+          <h3>لون الخلفية</h3>
+          <input
+            type="color"
+            name="backgroundColor"
+            id="backgroundColor"
+            value="<%= westernData?.backgroundColor || '#f2f2f2' %>"
+          />
+        </div>
+        <button type="submit" class="save-btn">حفظ جميع التغييرات</button>
+      </form>
+    </div>
+    <script>
+      // Image preview functionality for file inputs
+      function setupImagePreview(inputId, previewId) {
+        const input = document.getElementById(inputId);
+        const preview = document.getElementById(previewId);
+        if (!input || !preview) return;
+        input.addEventListener("change", function () {
+          if (this.files && this.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              preview.src = e.target.result;
+              preview.style.display = "block";
+            };
+            reader.readAsDataURL(this.files[0]);
+          }
+        });
+      }
+      setupImagePreview("masterImage", "masterPreview");
+      setupImagePreview("fibImage", "fibPreview");
+      setupImagePreview("zainImage", "zainPreview");
+    </script>
+  </body>
+</html>

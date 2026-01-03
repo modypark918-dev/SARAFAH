@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>التحقق من حالة الحجز</title>
+  <link rel="stylesheet" href="/home.css" />
+  <style>
+    .check-reserve-container {
+      max-width: 420px;
+      margin: 60px auto 0 auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(63,168,145,0.08);
+      padding: 2.5rem 2rem 2rem 2rem;
+      text-align: center;
+    }
+    .check-reserve-container h2 {
+      color: #076f69;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    .check-reserve-container input {
+      width: 100%;
+      padding: 0.9rem;
+      border: 1.5px solid #3fa891;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      margin-bottom: 1.2rem;
+      text-align: left;
+      direction: ltr;
+      transition: border 0.2s;
+    }
+    .check-reserve-container input:focus {
+      border-color: #076f69;
+      outline: none;
+    }
+    .check-reserve-container button {
+      background: #3fa891;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.8rem 2.2rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-weight: bold;
+    }
+    .check-reserve-container button:hover {
+      background: #076f69;
+    }
+    .reserve-status-message {
+      margin-top: 1.5rem;
+      font-size: 1.15rem;
+      padding: 1rem;
+      border-radius: 8px;
+      display: none;
+    }
+    .reserve-status-confirmed {
+      background: #e6fff4;
+      color: #0a7c5c;
+      border: 1.5px solid #3fa891;
+      display: block;
+    }
+    .reserve-status-cancelled {
+      background: #ffeaea;
+      color: #c0392b;
+      border: 1.5px solid #e74c3c;
+      display: block;
+    }
+    .reserve-status-pending {
+      background: #fffbe6;
+      color: #bfa100;
+      border: 1.5px solid #ffe066;
+      display: block;
+    }
+    .reserve-status-notfound {
+      background: #f8f8f8;
+      color: #888;
+      border: 1.5px solid #ccc;
+      display: block;
+    }
+    .reserve-name {
+      font-size: 1.1rem;
+      color: #076f69;
+      margin-bottom: 0.7rem;
+      font-weight: bold;
+      display: none;
+    }
+    .reserve-name-card {
+      display: none;
+      margin: 1.2rem auto 0.5rem auto;
+      background: linear-gradient(90deg, #e6fff4 60%, #f8f8f8 100%);
+      border: 1.5px solid #3fa891;
+      border-radius: 10px;
+      color: #076f69;
+      font-size: 1.18rem;
+      font-weight: bold;
+      padding: 0.9rem 1.2rem;
+      max-width: 320px;
+      box-shadow: 0 2px 10px rgba(63,168,145,0.07);
+      text-align: center;
+      letter-spacing: 0.5px;
+      transition: box-shadow 0.2s;
+    }
+    .reserve-name-card i {
+      margin-left: 8px;
+      color: #3fa891;
+      font-size: 1.2em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <div class="check-reserve-container">
+    <h2>التحقق من حالة الحجز</h2>
+    <input type="text" id="reserveIdInput" placeholder="أدخل رقم الحجز الخاص بك" autocomplete="off" />
+    <button id="checkReserveBtn">تحقق</button>
+    <div id="reserveName" class="reserve-name-card"></div>
+    <div id="reserveStatusMsg" class="reserve-status-message"></div>
+  </div>
+  <script>
+    document.getElementById('checkReserveBtn').onclick = async function() {
+      const reserveId = document.getElementById('reserveIdInput').value.trim();
+      const msgDiv = document.getElementById('reserveStatusMsg');
+      const nameDiv = document.getElementById('reserveName');
+      msgDiv.className = 'reserve-status-message';
+      msgDiv.style.display = 'none';
+      nameDiv.style.display = 'none';
+
+      if (!reserveId) {
+        msgDiv.textContent = "يرجى إدخال رقم الحجز.";
+        msgDiv.classList.add('reserve-status-notfound');
+        msgDiv.style.display = 'block';
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/check-reserve/${reserveId}`);
+        const data = await res.json();
+        if (data.name) {
+          nameDiv.innerHTML = `<i class="fas fa-user"></i> الاسم: <span>${data.name}</span>`;
+          nameDiv.style.display = 'block';
+        } else {
+          nameDiv.style.display = 'none';
+        }
+        if (data.status === "تم الدفع") {
+          msgDiv.textContent = "تم تأكيد الحجز الخاص بك. شكرًا لاستخدامك الريان!";
+          msgDiv.classList.add('reserve-status-confirmed');
+        } else if (data.status === "تم الرفض") {
+          msgDiv.textContent = "تم إلغاء الحجز الخاص بك.";
+          msgDiv.classList.add('reserve-status-cancelled');
+        } else if (data.status === "بانتظار الدفع") {
+          msgDiv.textContent = "الحجز الخاص بك قيد الانتظار. يرجى المتابعة لاحقًا.";
+          msgDiv.classList.add('reserve-status-pending');
+        } else {
+          msgDiv.textContent = "لم يتم العثور على حجز بهذا الرقم.";
+          msgDiv.classList.add('reserve-status-notfound');
+        }
+        msgDiv.style.display = 'block';
+      } catch (err) {
+        msgDiv.textContent = "حدث خطأ أثناء التحقق. حاول مرة أخرى.";
+        msgDiv.classList.add('reserve-status-notfound');
+        msgDiv.style.display = 'block';
+        nameDiv.style.display = 'none';
+      }
+    };
+  </script>
+</body>
+</html>

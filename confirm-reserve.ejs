@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+<style>
+.confirmation-section {
+  font-family: 'Inter', sans-serif;
+  direction: rtl;
+  background-color: #fff;
+}
+
+.confirmation-banner {
+  background-color: #079270;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.confirmation-content {
+  padding: 2rem;
+}
+
+.section-title {
+  font-weight: bold;
+  direction: rtl;
+}
+
+  .confirmation-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    margin-top: 1rem;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .confirmation-table td {
+    padding: 1rem 1.5rem;
+    vertical-align: top;
+    border: 1px solid #e0e0e0;
+    font-size: 1.2rem;
+  }
+
+  .confirmation-table .label {
+    font-weight: 700;
+    color: #333;
+    background-color: #f8f8f8;
+    text-align: right;
+    width: 30%;
+    border-left: none;
+  }
+
+  .confirmation-table .value {
+    font-weight: bold;
+    color: #0c7c59;
+    text-align: left;
+    direction: ltr;
+    border-right: none;
+  }
+
+  .confirmation-title {
+    font-size: 2rem;
+    font-weight: bold;
+    background-color: #0c7c59;
+    text-align: center;
+    padding: 1.2rem;
+    margin-bottom: 2rem;
+    border-radius: 6px;
+  }
+
+  .confirmation-section {
+    max-width: 800px;
+    margin: auto;
+    direction: rtl;
+    padding: 2rem;
+  }
+
+  .sub-header {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+  }
+
+  .note {
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+
+  .note .warning {
+    font-weight: bold;
+  }
+
+  .note .whatsapp {
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+  .center-text {
+  font-size: 1.2rem;
+  margin: 1rem 0;
+}
+
+.warning-text {
+  font-weight: bold;
+}
+
+.upload-section {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  animation: slideInRight 0.5s ease-out;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.upload-label {
+  font-weight: bold;
+}
+
+.file-input {
+  padding: 0.75rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.confirm-button {
+  background-color: #1abc9c;
+  color: white;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.confirm-button:hover {
+  background-color: #16a085;
+}
+
+.payment-info {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  animation: slideInRight 0.6s ease-out;
+  line-height: 1.8;
+}
+
+.payment-info ul {
+  padding-right: 1.5rem;
+}
+
+.payment-info li {
+  margin-bottom: 0.5rem;
+}
+
+.bold-text {
+  font-weight: bold;
+  color: #333;
+}
+
+.whatsapp-info {
+  font-weight: bold;
+}
+
+.warning-text {
+  font-weight: bold;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.center-text {
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Animation */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (max-width: 768px) {
+  .confirmation-section,
+  .upload-section,
+  .payment-info {
+    padding: 1rem;
+  }
+
+  .confirmation-title {
+    font-size: 1.4rem;
+    padding: 1rem;
+  }
+
+  .sub-header {
+    font-size: 1.1rem;
+  }
+
+  .confirmation-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 1rem;
+    border: none;
+    padding: 0.75rem 0;
+  }
+
+  .confirmation-table .label {
+    text-align: right;
+    background-color: transparent;
+    color: #555;
+    font-weight: 600;
+    padding-top: 1rem;
+  }
+
+  .confirmation-table .value {
+    text-align: right;
+    direction: rtl;
+    color: #0c7c59;
+    padding-bottom: 1rem;
+  }
+
+  .file-input {
+    max-width: 100%;
+    font-size: 1rem;
+  }
+
+  .confirm-button {
+    width: 100%;
+    text-align: center;
+    font-size: 1rem;
+    padding: 0.75rem;
+  }
+
+  .form-submit {
+    padding: 0 1rem;
+  }
+
+  .logo-vid video {
+    width: 100% !important;
+  }
+
+  .center-text {
+    font-size: 1rem;
+  }
+
+  .warning-text {
+    font-size: 1rem;
+  }
+
+  .confirmation-content {
+    padding: 1rem;
+  }
+}
+
+/* Responsive styles for mobile */
+@media (max-width: 600px) {
+  .confirmation-section {
+    padding: 0.5rem !important;
+    max-width: 100vw !important;
+  }
+  .confirmation-title {
+    font-size: 1.1rem !important;
+    padding: 0.7rem !important;
+    margin-bottom: 1rem !important;
+  }
+  .sub-header {
+    font-size: 1rem !important;
+    margin-bottom: 0.7rem !important;
+  }
+  .confirmation-content {
+    padding: 0.5rem !important;
+  }
+  .confirmation-table {
+    font-size: 0.95rem !important;
+    margin-top: 0.5rem !important;
+  }
+  .confirmation-table td {
+    padding: 0.5rem 0.7rem !important;
+    font-size: 0.95rem !important;
+    display: block;
+    width: 100%;
+    border: none;
+    box-sizing: border-box;
+  }
+  .confirmation-table .label {
+    text-align: right !important;
+    background: none !important;
+    color: #555 !important;
+    font-weight: 600 !important;
+    padding-top: 0.5rem !important;
+    width: 100% !important;
+  }
+  .confirmation-table .value {
+    text-align: right !important;
+    direction: rtl !important;
+    color: #0c7c59 !important;
+    padding-bottom: 0.5rem !important;
+    width: 100% !important;
+  }
+  .upload-section,
+  .payment-info {
+    padding: 0.7rem !important;
+    border-radius: 8px !important;
+    font-size: 0.97rem !important;
+  }
+  .file-input {
+    max-width: 100% !important;
+    font-size: 0.97rem !important;
+    padding: 0.5rem 0.7rem !important;
+  }
+  .confirm-button {
+    width: 100% !important;
+    font-size: 0.97rem !important;
+    padding: 0.7rem !important;
+  }
+  .center-text,
+  .warning-text {
+    font-size: 0.97rem !important;
+    margin: 0.5rem 0 !important;
+  }
+  .note {
+    font-size: 0.97rem !important;
+    margin-top: 1rem !important;
+  }
+}
+
+    @media (max-width: 768px) {
+      .content {
+        padding: 1rem;
+      }
+      tr {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+      <section id="confirmation-message" class="confirmation-section hidden">
+<div class="confirmation-section">
+  <div class="confirmation-title" style="color:<%=oldData.color%>"><%=oldData.header_title%></div>
+
+  <div class="sub-header" style="color: <%=oldData.color2%>"><%=oldData.header_sub%></div>
+
+  <table class="confirmation-table">
+    <tr>
+      <td class="label" style="color: <%=oldData.color2%>"><%=oldData.turn_num%></td>
+      <td class="value"><p style="display: flex; align-items: center;"><%=reserveData.turn_id%></p></td>
+    </tr>
+    <tr>
+      <td class="label" style="color: <%=oldData.color2%>;font-size:medium;"><%=oldData.order_num%></td>
+      <td class="value"><p style="display: flex; align-items: center;"><%=reserveData.order_id%></p></td>
+    </tr>
+    <tr>
+      <td class="label" style="color: <%=oldData.color2%>"><%=oldData.price%></td>
+      <td class="value"><p style="display: flex; align-items: center;"><%=reserveData.amount%></p></td>
+    </tr>
+    <tr>
+      <td class="label" style="color: <%=oldData.color2%>"><%=oldData.status%></td>
+      <td class="value">بانتظار الدفع</td>
+    </tr>
+  </table>
+
+  <div class="note" style="color: <%=oldData.color2%>">
+    <p><%=oldData.note%></p>
+    <p class="warning" style="color:<%=oldData.color3%>"><%=oldData.warning%></p>
+    <p class="whatsapp" style="color:<%=oldData.color3%>"><%=oldData.num%></p>
+  </div>
+</div>
+    <p class="center-text"><%=oldData.note2%></p>
+    <p class="center-text warning-text" style="color:<%=oldData.color3%>"><%=oldData.warning2%></p>
+
+    <form action="/confirm-reserve" method="post" class="upload-section" enctype="multipart/form-data" id="confirmForm">
+      <label class="upload-label">
+        <%=oldData.upload_image%> <span class="required">*</span>
+      </label>
+      <input name="image" type="file" required class="file-input" />
+      <button value="<%=reserveData._id%>" name="id" class="confirm-button"><%=oldData.confirm%></button>
+    </form>
+
+    <div id="loading-overlay" style="display:none; position:fixed; inset:0; background:rgba(255,255,255,0.85); z-index:99999; align-items:center; justify-content:center;">
+      <div class="loader-animation">
+        <div class="spinner"></div>
+        <div style="margin-top:18px; font-size:1.2em; color:#079270">جاري الإرسال...</div>
+      </div>
+    </div>
+    <style>
+      .loader-animation {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .spinner {
+        border: 6px solid #eee;
+        border-top: 6px solid #079270;
+        border-radius: 50%;
+        width: 54px;
+        height: 54px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        100% { transform: rotate(360deg);}
+      }
+    </style>
+    <script>
+      document.getElementById('confirmForm').addEventListener('submit', function() {
+        document.getElementById('loading-overlay').style.display = 'flex';
+      });
+    </script>
+
+    <div class="payment-info">
+      <p class="bold-text" style="color:<%=oldData.color2%>"><%=oldData.payment%></p>
+      <p style="color:<%=oldData.color2%>"><%=oldData.payment_info%></p>
+    </div>
+  </div>
+</section>
+</body>
+</html>

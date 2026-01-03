@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعديل نموذج التأكيد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', Arial, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #f5f5f5 100%);
+            padding: 40px 0;
+            color: #222;
+            min-height: 100vh;
+        }
+        .edit-container {
+            max-width: 650px;
+            margin: 32px auto;
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px 26px 24px 26px;
+            box-shadow: 0 8px 32px 0 rgba(44, 62, 80, 0.13);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 28px;
+            color: #0a6c7a;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .input-group {
+            margin-bottom: 22px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 7px;
+            color: #1abc9c;
+            font-size: 1.02rem;
+        }
+        .input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #e0e0e0;
+            background: #fafdff;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+        .input:focus,
+        select:focus,
+        textarea:focus {
+            border: 1.5px solid #1abc9c;
+            outline: none;
+            box-shadow: 0 2px 8px #1abc9c22;
+        }
+        textarea {
+            height: 80px;
+            min-height: 40px;
+            resize: vertical;
+        }
+        .save-btn {
+            background: linear-gradient(90deg, #1abc9c 60%, #0a6c7a 100%);
+            color: white;
+            border: none;
+            padding: 13px 0;
+            font-size: 1.08rem;
+            border-radius: 7px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 28px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px #1abc9c22;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .save-btn:hover {
+            background: linear-gradient(90deg, #0a6c7a 60%, #1abc9c 100%);
+            box-shadow: 0 4px 16px #1abc9c33;
+        }
+        @media (max-width: 700px) {
+            .edit-container {
+                padding: 16px 4vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="edit-container">
+        <%-include("flash")%>
+        <h1>تعديل نموذج التأكيد</h1>
+        <form action="/admin/reserve-receipt" method="POST">
+            <div class="input-group">
+                <label>عنوان التأكيد</label>
+                <input type="text" class="input" name="header_title" value="<%= receipt?.header_title || '' %>">
+            </div>
+            <div class="input-group">
+                <label>العنوان الفرعي</label>
+                <input type="text" class="input" name="header_sub" value="<%= receipt?.header_sub || '' %>">
+            </div>
+            <div class="input-group">
+                <label>رقم الدور</label>
+                <input type="text" class="input" name="turn_num" value="<%= receipt?.turn_num || '' %>">
+            </div>
+            <div class="input-group">
+                <label>رقم الطلب</label>
+                <input type="text" class="input" name="order_num" value="<%= receipt?.order_num || '' %>">
+            </div>
+            <div class="input-group">
+                <label>المبلغ</label>
+                <input type="text" class="input" name="price" value="<%= receipt?.price || '' %>">
+            </div>
+            <div class="input-group">
+                <label>حالة الطلب</label>
+                <input type="text" class="input" name="status" value="<%= receipt?.status || '' %>">
+            </div>
+            <div class="input-group">
+                <label>ملاحظة الحضور</label>
+                <input type="text" class="input" name="note" value="<%= receipt?.note || '' %>">
+            </div>
+            <div class="input-group">
+                <label>تحذير الإلغاء</label>
+                <input type="text" class="input" name="warning" value="<%= receipt?.warning || '' %>">
+            </div>
+            <div class="input-group">
+                <label>رقم الواتساب</label>
+                <input type="text" class="input" name="num" value="<%= receipt?.num || '' %>">
+            </div>
+            <div class="input-group">
+                <label>ملاحظة إضافية</label>
+                <input type="text" class="input" name="note2" value="<%= receipt?.note2 || '' %>">
+            </div>
+            <div class="input-group">
+                <label>تحذير إضافي</label>
+                <input type="text" class="input" name="warning2" value="<%= receipt?.warning2 || '' %>">
+            </div>
+            <div class="input-group">
+                <label>تعليمات رفع الصورة</label>
+                <input type="text" class="input" name="upload_image" value="<%= receipt?.upload_image || '' %>">
+            </div>
+            <div class="input-group">
+                <label>زر التأكيد</label>
+                <input type="text" class="input" name="confirm" value="<%= receipt?.confirm || '' %>">
+            </div>
+            <div class="input-group">
+                <label>رقم واتساب إضافي</label>
+                <input type="text" class="input" name="num2" value="<%= receipt?.num2 || '' %>">
+            </div>
+            <div class="input-group">
+                <label>تعليمات الدفع</label>
+                <input type="text" class="input" name="payment" value="<%= receipt?.payment || '' %>">
+            </div>
+            <div class="input-group">
+                <label>معلومات الدفع</label>
+                <textarea name="payment_info"><%= receipt?.payment_info || '' %></textarea>
+            </div>
+            <div class="input-group">
+                <label>لون رئيسي</label>
+                <input type="color" class="input" name="color" value="<%= receipt?.color || '#0c7c59' %>">
+            </div>
+            <div class="input-group">
+                <label>لون نص</label>
+                <input type="color" class="input" name="color2" value="<%= receipt?.color2 || '#333333' %>">
+            </div>
+            <div class="input-group">
+                <label>لون تحذير</label>
+                <input type="color" class="input" name="color3" value="<%= receipt?.color3 || '#d32f2f' %>">
+            </div>
+            <button class="save-btn" type="submit">حفظ التغييرات</button>
+        </form>
+    </div>
+</body>
+</html>

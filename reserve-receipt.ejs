@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سند قبض</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        font-weight: bolder !important;
+      }
+      body {
+        font-family: "Cairo", sans-serif;
+        padding: 90px;
+        background: #fff;
+        color: #000;
+        font-weight: bolder;
+        direction: rtl;
+        line-height: 1.8;
+      }
+
+      @page {
+        margin: 0;
+        size: A4 portrait;
+      }
+      .receipt {
+        border: 1px solid #000;
+        padding: 45px;
+        min-width: 80%;
+        border-radius: 10px;
+        background: #fff;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .header img {
+        width: 220px;
+        height: auto;
+        margin-bottom: 10px;
+      }
+
+      .company-name {
+        font-size: 22px;
+        font-weight: bold;
+      }
+
+      .company-desc {
+        font-size: 16px;
+      }
+
+      .section {
+        margin-bottom: 20px;
+      }
+
+      .row {
+        display: flex;
+        margin-bottom: 8px;
+        gap: 80px;
+      }
+
+      .label {
+        font-weight: bold;
+        min-width: 120px;
+      }
+
+      .footer {
+        margin-top: 30px;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      hr {
+        margin: 20px 0;
+        border: 0;
+        border-top: 1px dashed #aaa;
+      }
+
+      .qr-image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 8px; /* was 24px or 0px, now 8px for less space */
+        gap: 12px; /* slightly less gap */
+      }
+
+      @media (max-width: 600px) {
+        .receipt {
+          padding: 7vw 2vw;
+          max-width: 98vw;
+          min-width: 0;
+          font-size: 0.98em;
+        }
+
+        .header img {
+          width: 120px;
+        }
+
+        .company-name {
+          font-size: 1.1em;
+        }
+
+        .company-desc {
+          font-size: 0.95em;
+        }
+
+        .row {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 2px;
+          margin-bottom: 10px;
+        }
+
+        .label {
+          min-width: 0;
+          font-size: 1em;
+          margin-bottom: 2px;
+        }
+
+        .footer {
+          font-size: 12px;
+        }
+        .qr-image {
+          display: flex;
+          justify-content: space-around;
+          align-items: center;
+          margin-top: 0px;
+          img {
+            wdith: 100px;
+            height: 100px;
+          }
+        }
+
+        .qr {
+          width: 100px !important;
+          size: 100 !important;
+        }
+      }
+        body {
+        font-family: "Cairo", sans-serif;
+        background: #f8f9fa !important;
+        color: #222 !important;
+        margin: 0;
+        padding: 30px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+      }
+      .order-modal {
+        background: #fff;
+        color: #222;
+        width: 100%;
+        max-width: 80%;
+        border-radius: 12px;
+        padding: 24px 24px 32px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.13);
+        font-size: 15px;
+        margin: 10px auto;
+        position: relative;
+        border: 1px solid #eee;
+        padding: 12px 8px 16px 8px;
+        page-break-inside: avoid;
+
+      }
+      .header {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        border-bottom: 2px solid black;
+      }
+      .order-modal > .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 4px;
+        min-height: 32px;
+        gap: 8px;
+      }
+      .label {
+        font-weight: 500;
+        color: #224a58 !important;
+        min-width: 80px;
+        text-align: right;
+        flex-shrink: 0;
+        margin-left: 10px;
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding: 0;
+      }
+      .value {
+        direction: ltr;
+        color: #224a58 !important;
+        text-align: left;
+        word-break: break-word;
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding: 0;
+      }
+      .text-note {
+        color: #18bba4 !important;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-top: 4px !important;
+        display: flex;
+        align-items: flex-start;
+        text-align: right;
+      }
+      .text-note .dot-icon {
+        color: #18bba4 !important;
+        font-size: 0.85em;
+        margin-left: 8px;
+        flex-shrink: 0;
+        padding-top: 2px;
+      }
+      .qr-image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 2px !important;
+        gap: 8px !important;
+      }
+      .print-btn {
+        display: block;
+        margin: 0 auto 18px auto;
+        background: #18bba4;
+        color: #fff;
+        border: none;
+        border-radius: 7px;
+        padding: 10px 28px;
+        font-size: 1.1rem;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background 0.18s;
+      }
+      .print-btn:hover {
+        background: #0c7c59;
+      }
+      @media (max-width: 576px) {
+        .order-modal {
+          max-width: 98vw;
+          padding: 10px;
+          font-size: 13px;
+          gap: 4px;
+        }
+        .label {
+          min-width: 75px;
+          font-size: 0.9em;
+        }
+        .value {
+          font-size: 0.9em;
+        }
+        .order-modal > .row {
+          padding: 6px 2px;
+        }
+        .text-note {
+          font-size: 0.85rem;
+        }
+        .qr-image img,
+        .qr-image canvas {
+          width: 70px !important;
+          height: 70px !important;
+        }
+      }
+      @media print {
+        html, body {
+          margin: 0 !important;
+          padding: 0 !important;
+          background: #fff !important;
+          width: 100%;
+          width: 100%;
+          height: 100%;
+        }
+        .order-modal {
+          box-shadow: none !important;
+          margin: 0 auto !important;
+          border-radius: 0 !important;
+          page-break-inside: avoid;
+          background: #fff !important;
+          color: #222 !important;
+          max-width: 420px !important;
+          padding: 12px 8px 16px 8px !important;
+        }
+        .print-btn {
+          display: none !important;
+        }
+        .qr-image img,
+        .qr-image canvas {
+          width: 80px !important;
+          height: 80px !important;
+        }
+        .company-name {
+          margin-bottom: 10px !important;
+        }
+        hr {
+          margin: 10px 0 !important;
+        }
+        .row {
+          margin-bottom: 4px !important;
+          gap: 24px !important;
+        }
+        .text-note {
+          margin-top: 4px !important;
+          font-size: 0.92rem !important;
+        }
+      }
+      .sub-header {
+          display: flex;
+          width: 90%;
+          align-self: center;
+          flex-direction: row-reverse;
+          justify-content: space-between;
+      }
+      .seperator{
+        width: 90%;
+        align-self: center;
+        height: 15px;
+        border:2px solid black;
+        margin-bottom: 40px;
+        border-bottom: 4px solid black;
+      }
+      .new-row {
+         display: flex;
+         flex-wrap: wrap;
+         justify-content: space-between;
+         gap: 30px;
+         width: 70%;
+         margin-top: 20px;
+         margin-right: 40px;
+      }
+      @media (max-width: 900px) {
+        .order-modal {
+          max-width: 98vw;
+          font-size: 14px;
+        }
+        .new-row {
+          width: 95%;
+          gap: 16px;
+        }
+      }
+      @media (max-width: 600px) {
+        .order-modal {
+          max-width: 100vw;
+          padding: 6vw 2vw;
+          font-size: 13px;
+        }
+        .header {
+          flex-direction: column !important;
+          align-items: center !important;
+        }
+        .company-name,
+        .company-desc {
+          text-align: center !important;
+        }
+        .sub-header {
+          flex-direction: column !important;
+          align-items: flex-start !important;
+          width: 100% !important;
+          gap: 8px;
+        }
+        .seperator {
+          width: 100% !important;
+        }
+        .new-row {
+          flex-direction: column !important;
+          width: 100% !important;
+          gap: 8px !important;
+          margin-top: 12px !important;
+        }
+        .label, .value {
+          font-size: 1em !important;
+          min-width: 0 !important;
+          margin-left: 0 !important;
+        }
+        .qr-image img,
+        .qr-image canvas {
+          width: 70px !important;
+          height: 70px !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="order-modal">
+      <div class="header" style="text-align: center;display: flex;">
+        <img
+          src="/images/nav_logo.svg"
+          alt="شعار الشركة"
+          style="width: 180px; margin-bottom: 10px"
+        />
+        <div class="company-name" style="font-size: 1.3em; font-weight: bold;align-self:flex-end;">
+            المنصه الاكترونيه
+        </div>
+        <div class="company-desc" style="font-size: 1em">
+          <img src="/images/temp.png" alt="">
+        </div>
+      </div>
+      <div class="sub-header">
+          <div>
+            <p style="text-align: center;">شركه الريان للصرافة</p>
+            <p >خدمة العملاء :07853140606</p>
+          </div>
+          <p style=" font-weight: bolder; font-size: larger;">
+            سند قبض
+          </p>
+          <p>التاريخ : <%= reserveData.createdAt.toLocaleDateString('ar-EG', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }) %></p>      
+</div>
+    <div class="seperator"></div>
+    <div style="display: flex;"><div style="min-width: 80%;">
+
+            <div class="new-row" style="width: 70%;">
+        <div class="label">الاسم:</div>
+        <div class="value"><%= reserveData.name || "" %></div>
+        <div class="label">الجهه: </div>
+        <div class="value"><%= reserveData.travel_destination|| "" %></div>
+      </div>
+      <div class="new-row">
+        <div class="label">رقم الهاتف:</div>
+        <div class="value"><%= reserveData.phoneNumber || "" %></div>
+      </div>
+      <div class="new-row">
+        <div class="label">رقم الحجز:</div>
+        <div class="value"><%= reserveData.reservation_number || "" %></div>
+      </div>
+      <div class="new-row" style="width: 70%;">
+        <div class="label">الغرض من شراء الدولار:</div>
+        <div class="value"><%= reserveData.reason || "" %></div>
+                <div class="label">مكان الاستلام:</div>
+        <div class="value"><%= reserveData.receive_location || "" %></div>
+      </div>    
+            <div class="new-row">
+        <div class="label">حالة الحجز: </div>
+        <div class="value"><%= reserveData.state || "" %></div>
+      </div>
+    </div>
+
+              <canvas id="whatsappQR" style="width: 150px; height: 150px"></canvas>
+
+    </div>
+
+
+      <div class="seperator" style="margin-top: 30px;"></div>
+      <div class="company-name" style="text-align: center; margin-bottom: 30px">
+        بيانات مالية
+      </div>
+      <div class="new-row" style="width: 70%;">
+        <div class="label">المبلغ: </div>
+        <div class="value">د.ع<%= (reserveData.amount * 1320).toLocaleString('de-DE') || "" %> | $<%=reserveData.amount%> </div>
+                <div class="label">العمولة:</div>
+        <div class="value">15.000 د.ع</div>
+      </div>
+      <div class="new-row">
+        <div class="label">المبلغ الاجمالي:</div>
+        <div class="value">
+<%= reserveData.amount ? (reserveData.amount * 1320 + 15000).toLocaleString('de-DE') : "" %> د.ع
+        </div>
+      </div>
+      <div class="new-row">
+        <div class="label">الرقم المرجعي للفاتورة:</div>
+        <div class="value"><%= reserveData.order_id %></div>
+      </div>
+      <div class="seperator" style="margin-top: 30px;"></div>
+      <div class="qr-image" style="margin-top: 2px;margin-left: 50px; display: flex; justify-content: space-around;" >
+        <div>
+          <p>-يرجي الاحتفاظ باشعار الرقم المرجعي المرسل على الهاتف لغرض استلام المبلغ من المطار</p>
+          <p>-في حال الغاء العملية المالية فلا يحق للعميل المطالبة بدخول المنصه من اي مؤسسه مالية اخرى خلال الشهر</p>
+        </div>
+        <img
+          src="/images/5etm.jpeg"
+          alt=""
+          style="width: 160px; height: 160px; margin-right: 12px"
+        />
+      </div>
+          <button class="print-btn" type="button">تحميل/حفظ PDF</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+    <!-- Add html2pdf.js for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+      // Generate WhatsApp QR code
+      const message = encodeURIComponent("مرحباً، أحتاج مساعدة بخصوص الحجز رقم: <%= reserveData.reservation_number %>");
+      const whatsappUrl = `https://<%=domain%>/reserve/receipt/<%=reserveData._id%>`;
+
+      new QRious({
+        element: document.getElementById('whatsappQR'),
+        value: whatsappUrl,
+        size: 80,
+        background: 'white',
+        foreground: 'black'
+      });
+
+      // PDF download functionality with confirmation dialog
+      document.querySelector('.print-btn').addEventListener('click', function () {
+        if (confirm('هل تريد تحميل/حفظ سند القبض كملف PDF؟')) {
+          // Hide the button before export
+          this.style.display = 'none';
+
+          // Select the modal for export
+          const element = document.querySelector('.order-modal');
+
+          // PDF options for best layout and responsiveness
+          const opt = {
+            margin:       [0.2, 0.2, 0.2, 0.2], // top, left, bottom, right (inches)
+            filename:     'سند-قبض.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  {
+              scale: 2,
+              useCORS: true,
+              backgroundColor: '#fff',
+              scrollY: 0
+            },
+            jsPDF:        {
+              unit: 'in',
+              format: 'a4',
+              orientation: 'portrait'
+            },
+            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+          };
+
+          // Use html2pdf to generate and save PDF
+          html2pdf().set(opt).from(element).save().then(() => {
+            // Show the button again after export
+            document.querySelector('.print-btn').style.display = 'block';
+          });
+        }
+      });
+    </script>
+
+
+  </body>
+</html>

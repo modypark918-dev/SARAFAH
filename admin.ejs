@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clickable Boxes</title>
+  <style>
+    * {
+      box-sizing: -box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      direction: rtl;
+      background-color: #f9f9f9;
+      padding: 2rem 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .boxes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      padding: 0 2rem;
+      margin-top: 20px;
+    }
+
+    .box-link {
+      text-decoration: none;
+      width: 100%;
+      max-width: 360px;
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+
+    .box-link:hover {
+      filter: brightness(0.85);
+    }
+
+    .box {
+      display: flex;
+      justify-content: space-between;
+      flex-direction: row-reverse;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      border-radius: 12px;
+      min-height: 130px;
+      gap: 1rem;
+      color: inherit;
+      background-color: white;
+    }
+
+    .box1 {
+      background-color: #f1c40f;
+      color: #000;
+    }
+
+    .box2 {
+      background-color: #c0392b;
+      color: #fff;
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      opacity: 0.2;
+      flex-shrink: 0;
+    }
+
+    .text {
+      flex: 1;
+    }
+
+    .text .num {
+      font-size: 2.6rem;
+      font-weight: bold;
+    }
+
+    .text .info {
+      font-size: 1.1rem;
+      margin-top: 0.2rem;
+    }
+
+    @media (max-width: 768px) {
+      .boxes {
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem;
+      }
+
+      .box {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem;
+        text-align: right;
+      }
+
+      .card-icon {
+        align-self: flex-start;
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .text .num {
+        font-size: 2.3rem;
+      }
+
+      .text .info {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <%- include("admin-navbar") %>
+
+  <div class="boxes">
+    <a class="box-link" href="/admin/reserves/<%=pass%>">
+      <div class="box box1">
+        <i class="fa-solid fa-file card-icon"></i>
+        <div class="text">
+          <h1 class="num"><%=count.reserve%></h1>
+          <p class="info">طلبات حجز الدولار للمسافرين</p>
+        </div>
+      </div>
+    </a>
+
+    <a class="box-link" href="/admin/orders/<%=pass%>">
+      <div class="box box2">
+        <i class="fa-solid fa-file card-icon"></i>
+        <div class="text">
+          <h1 class="num"><%=count.western%></h1>
+          <p class="info">طلبات تحويل عبر western union</p>
+        </div>
+      </div>
+    </a>
+  </div>
+</body>
+</html>

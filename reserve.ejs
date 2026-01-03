@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= reserveData?.pageTitle || "الشروط والأحكام" %></title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background: <%= reserveData?.backgroundColor || "#224a58" %> !important;
+        color: <%= reserveData?.textColor || "#222" %>;
+        direction: rtl;
+        overflow-x: hidden;
+      }
+
+      .step-header {
+        display: flex;
+        justify-content: center;
+        border-bottom: 2px solid <%= reserveData?.accentColor || "#1abc9c" %>;
+        position: relative;
+      }
+
+      .step {
+        flex: 1;
+        text-align: center;
+        padding: 1rem;
+        font-weight: 600;
+        color: #555;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .step.active {
+        color: #1abc9c;
+      }
+
+      .step.active::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        height: 3px;
+        background-color: #1abc9c;
+      }
+
+      .content {
+        padding: 2rem 1rem;
+        max-width: 900px;
+        margin: auto;
+      }
+
+      ul {
+        list-style-type: disc;
+        padding-right: 1.5rem;
+      }
+
+      ul li {
+        margin-bottom: 0.5rem;
+      }
+
+      .warning {
+        color: #d32f2f;
+      }
+
+      .agree {
+        margin-top: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        justify-content: flex-start;
+      }
+
+      .form-submit {
+        justify-content: center;
+        margin-top: 2rem;
+      }
+
+      .form-submit button {
+        background-color: #1abc9c;
+        color: white;
+        padding: 0.75rem 2rem;
+        border: none;
+        border-radius: 999px;
+        font-size: 1.2rem;
+        display: flex;
+        gap: 0.5rem;
+        cursor: pointer;
+        transition: 0.3s;
+        justify-content: flex-start;
+      }
+
+      .form-submit button:hover {
+        background-color: #27ae60;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .warning-banner {
+        background-color: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeeba;
+        border-radius: 8px;
+        padding: 1rem;
+        text-align: center;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+      }
+
+      .animated-icon {
+        animation: bounce 1s infinite;
+        font-size: 1.5rem;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-4px);
+        }
+      }
+
+      .required {
+        color: red;
+      }
+
+      .form-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group label {
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      .form-group input,
+      .form-group select {
+        padding: 0.75rem 1rem;
+        border: 1px solid #ccc;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-family: "Inter", sans-serif;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        border-color: #1abc9c;
+        outline: none;
+      }
+
+      .file-input {
+        border: none !important;
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .form-submit button {
+        background-color: #1abc9c;
+        color: white;
+        padding: 0.75rem 2rem;
+        border: none;
+        border-radius: 999px;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .confirmation-section {
+        font-family: "Inter", sans-serif;
+        direction: rtl;
+        background-color: #fff;
+      }
+
+      .confirmation-banner {
+        background-color: #079270;
+        color: white;
+        text-align: center;
+        padding: 1rem;
+        font-size: 1.6rem;
+        font-weight: bold;
+      }
+
+      .confirmation-content {
+        padding: 2rem;
+      }
+
+      .section-title {
+        font-weight: bold;
+        direction: rtl;
+      }
+
+      .confirmation-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+        margin-top: 1rem;
+        font-family: "Cairo", sans-serif;
+      }
+
+      .confirmation-table td {
+        padding: 1rem 1.5rem;
+        vertical-align: top;
+        border: 1px solid #e0e0e0;
+        font-size: 1.2rem;
+      }
+
+      .confirmation-table .label {
+        font-weight: 700;
+        color: #333;
+        background-color: #f8f8f8;
+        text-align: right;
+        width: 30%;
+        border-left: none;
+      }
+
+      .confirmation-table .value {
+        font-weight: bold;
+        color: #0c7c59;
+        text-align: left;
+        direction: ltr;
+        border-right: none;
+      }
+
+      .confirmation-title {
+        font-size: 2rem;
+        font-weight: bold;
+        background-color: #0c7c59;
+        text-align: center;
+        padding: 1.2rem;
+        margin-bottom: 2rem;
+        border-radius: 6px;
+      }
+
+      .confirmation-section {
+        max-width: 800px;
+        margin: auto;
+        direction: rtl;
+        padding: 2rem;
+      }
+
+      .sub-header {
+        font-size: 1.3rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+      }
+
+      .note {
+        margin-top: 2rem;
+        font-size: 1.1rem;
+        line-height: 1.8;
+      }
+
+      .note .warning {
+        font-weight: bold;
+      }
+
+      .note .whatsapp {
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+      .center-text {
+        font-size: 1.2rem;
+        margin: 1rem 0;
+      }
+
+      .warning-text {
+        font-weight: bold;
+      }
+
+      .upload-section {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        animation: slideInRight 0.5s ease-out;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .upload-label {
+        font-weight: bold;
+      }
+
+      .file-input {
+        padding: 0.75rem 1rem;
+        border: 1px solid #ccc;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 400px;
+      }
+
+      .confirm-button {
+        background-color: #1abc9c;
+        color: white;
+        padding: 0.75rem 2rem;
+        border: none;
+        border-radius: 999px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .confirm-button:hover {
+        background-color: #16a085;
+      }
+
+      .payment-info {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        border-radius: 12px;
+        animation: slideInRight 0.6s ease-out;
+        line-height: 1.8;
+      }
+
+      .payment-info ul {
+        padding-right: 1.5rem;
+      }
+
+      .payment-info li {
+        margin-bottom: 0.5rem;
+      }
+
+      .bold-text {
+        font-weight: bold;
+        color: #333;
+      }
+
+      .whatsapp-info {
+        font-weight: bold;
+      }
+
+      .warning-text {
+        font-weight: bold;
+        margin-top: 1rem;
+        text-align: center;
+      }
+
+      .center-text {
+        text-align: center;
+        font-weight: 500;
+      }
+
+      .logo-new{
+        background-color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 20vh;
+      
+      } 
+      .logo-new   img{
+          width: 400px;
+        }
+      @media (max-width:1200px) {
+        .logo-new {
+          display: none;
+        }
+      }
+      /* Animation */
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(100px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @media (max-width: 768px) {
+        .confirmation-section,
+        .upload-section,
+        .payment-info {
+          padding: 1rem;
+        }
+
+        .confirmation-title {
+          font-size: 1.4rem;
+          padding: 1rem;
+        }
+
+        .sub-header {
+          font-size: 1.1rem;
+        }
+
+        .confirmation-table td {
+          display: block;
+          width: 100%;
+          box-sizing: border-box;
+          font-size: 1rem;
+          border: none;
+          padding: 0.75rem 0;
+        }
+
+        .confirmation-table .label {
+          text-align: right;
+          background-color: transparent;
+          font-weight: 600;
+          padding-top: 1rem;
+        }
+
+        .confirmation-table .value {
+          text-align: right;
+          direction: rtl;
+          color: #0c7c59;
+          padding-bottom: 1rem;
+        }
+
+        .file-input {
+          max-width: 100%;
+          font-size: 1rem;
+        }
+
+        .confirm-button {
+          width: 100%;
+          text-align: center;
+          font-size: 1rem;
+          padding: 0.75rem;
+        }
+
+        .form-submit {
+          padding: 0 1rem;
+        }
+
+        .logo-vid video {
+          width: 100% !important;
+        }
+
+        .center-text {
+          font-size: 1rem;
+        }
+
+        .warning-text {
+          font-size: 1rem;
+        }
+
+        .confirmation-content {
+          padding: 1rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .content {
+          padding: 1rem;
+        }
+      }
+
+      #payment-method-image img {
+        max-width: 320px;
+        max-height: 180px;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px #0002;
+        margin: 0 auto;
+        display: block;
+        transition: box-shadow 0.2s, transform 0.2s;
+      }
+      #payment-method-image img:hover {
+        box-shadow: 0 8px 32px #0003;
+        transform: scale(1.03);
+      }
+
+      #loading-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.85);
+        z-index: 99999;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .loader-animation {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .spinner {
+        border: 6px solid #eee;
+        border-top: 6px solid #079270;
+        border-radius: 50%;
+        width: 54px;
+        height: 54px;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <%-include("navbar")%>
+  <body>
+    <%-include("flash")%>
+    <div class="logo-new">
+      <img src="/images/new_logo.png" alt="شعار الشركة" />
+    </div>
+    <div class="step-header">
+      <div class="step active" id="step1-tab">
+        <%= reserveData?.step1Title || "الشروط والأحكام" %>
+      </div>
+      <div class="step" id="step2-tab">
+        <%= reserveData?.step2Title || "تفاصيل الحجز" %>
+      </div>
+    </div>
+
+    <div class="content" id="step1-content">
+      <h2 style="color: <%= reserveData?.accentColor || '#1abc9c' %>">
+        <%= reserveData?.step1Title || "الشروط والأحكام" %>
+      </h2>
+
+      <p>
+        <%= reserveData?.termsIntro || "قبل البدء بتقديم استمارة حجز بيع الدولار للمسافرين، يرجى مراعاة ما يلي:" %>
+      </p>
+      <ul>
+        <% (reserveData?.termsList || []).forEach(function(term) { %>
+        <li><%= term %></li>
+        <% }) %>
+      </ul>
+      <ul>
+        <% (reserveData?.bannedCountries || []).forEach(function(country) { %>
+        <li><%= country %></li>
+        <% }) %>
+      </ul>
+      <p class="warning">
+        <%= reserveData?.warningText || "يجب اكمال الدفع وأخذ صورة للدفع وإرفاق الصورة في الخانة الأخيرة واتمام الحجز بعد ملئ معلوماتك" %>
+      </p>
+            <div class="agree">
+        <input type="checkbox" id="agree-check" />
+        <label
+          style="color: <%= reserveData?.accentColor || '#1abc9c' %>"
+          for="agree-check"
+        >
+          <%= reserveData?.agreeLabel || "قرأت كافة الشروط والأحكام وأوافق عليها" %>
+        </label>
+      </div>
+      <div class="form-submit">
+        <button id="next-btn" disabled>
+          التالي <i class="fas fa-arrow-left"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="content hidden" id="step2-content">
+      <div class="warning-banner">
+        <i class="fas fa-exclamation-triangle animated-icon"></i>
+        يرجى ملئ الاستمارة بعناية ليتم قبولها
+      </div>
+      <form
+        class="form-container"
+        method="post"
+        action="/send-reserve"
+        enctype="multipart/form-data"
+      >
+              <div class="form-group">
+          <label for="name">
+            <%= reserveData?.nameLabel || "الاسم الكامل" %>
+            <span class="required">*</span>
+          </label>
+          <input type="text" id="name" name="name" required />
+        </div>
+        <div class="form-group">
+          <label for="amount">
+            <%= reserveData?.amountLabel || "حدد المبلغ" %>
+            <span class="required">*</span>
+          </label>
+          <input type="number" id="amount" name="amount" required />
+        </div>
+        <div class="form-group">
+          <label for="pilgrim">
+            <%= reserveData?.pilgrimLabel || "هل انت من حجاج بيت الله" %>
+            <span class="required">*</span>
+          </label>
+          <select id="pilgrim" name="taher" required>
+            <option value="">اختر</option>
+            <option value="true">نعم</option>
+            <option value="false">لا</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="travel-type">
+            <%= reserveData?.travelTypeLabel || "نوع السفر" %>
+            <span class="required">*</span>
+          </label>
+          <select
+            id="travel-type"
+            name="travel_type"
+            required
+            onchange="updateUploadLabel()"
+          >
+            <option value="جوي" selected>جوي</option>
+            <option value="بري">بري</option>
+          </select>
+        </div>
+     
+        <div class="form-group">
+          <label for="receive-location">
+            <%= reserveData?.receiveLocationLabel || "حدد مكان استلام الدولار" %>
+            <span class="required">*</span>
+          </label>
+          <select id="receive-location" name="receive_location" required>
+            <option value="">اختر</option>
+            <% (reserveData?.receive_location || [
+              'مطار السليمانية','مطار كركوك','المنافذ الحدودية','مطار بغداد الدولي','مطار البصرة','مطار النجف'
+            ]).forEach(function(opt) { %>
+            <option value="<%= opt.trim() %>"><%= opt.trim() %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="phone">
+            <%= reserveData?.phoneLabel || "رقم الهاتف" %>
+            <span class="required">*</span>
+          </label>
+          <div style="display: flex; align-items: center; gap: 8px;">
+
+<input
+  type="text"
+  id="phone"
+  name="phoneNumber"
+  required
+  style="direction: ltr; flex: 1; min-width: 0;"
+  minlength="10"
+  maxlength="15"
+  pattern="^\d{10,15}$"
+/>
+
+                        <select id="countryCodeSelect" style="width: 80px; font-size: 15px; padding: 6px;">
+              <option selected value="964">🇮🇶 964</option>
+              <option value="20">🇪🇬 20</option>
+              <option value="966">🇸🇦 966</option>
+              <option value="971">🇦🇪 971</option>
+              <option value="962">🇯🇴 962</option>
+              <option value="963">🇸🇾 963</option>
+              <option value="965">🇰🇼 965</option>
+              <option value="974">🇶🇦 974</option>
+              <option value="968">🇴🇲 968</option>
+              <option value="212">🇲🇦 212</option>
+              <option value="213">🇩🇿 213</option>
+              <option value="216">🇹🇳 216</option>
+              <option value="1">🇺🇸 1</option>
+              <option value="44">🇬🇧 44</option>
+              <option value="49">🇩🇪 49</option>
+              <option value="33">🇫🇷 33</option>
+              <option value="34">🇪🇸 34</option>
+              <option value="39">🇮🇹 39</option>
+              <option value="91">🇮🇳 91</option>
+              <option value="81">🇯🇵 81</option>
+              <option value="86">🇨🇳 86</option>
+              <option value="61">🇦🇺 61</option>
+              <option value="custom">🔢</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="travel-date">
+            <%= reserveData?.travelDateLabel || "تاريخ السفر" %>
+            <span class="required">*</span>
+          </label>
+          <input type="date" id="travel-date" name="travelDate" required />
+        </div>
+        <div class="form-group">
+          <label for="destination">
+            <%= reserveData?.travelDestinationLabel || "جهة السفر" %>
+            <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="destination"
+            name="travel_destination"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="reason">
+            <%= reserveData?.reasonLabel || "الغرض من شراء الدولار" %>
+            <span class="required">*</span>
+          </label>
+          <select id="reason" name="reason" required>
+            <option value="">اختر</option>
+            <% (reserveData?.reasonOptions || []).forEach(function(opt) { %>
+            <option value="<%= opt %>"><%= opt %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="payment-method">
+            <%= reserveData?.paymentMethodLabel || "كيف ستدفع لنا" %>
+            <span class="required">*</span>
+          </label>
+          <select id="payment-method" name="payment_method" required>
+            <option value="">اختر</option>
+            <% (reserveData?.paymentMethodOptions || []).forEach(function(opt) { %>
+            <option value="<%= opt.trim() %>"><%= opt.trim() %></option>
+            <% }) %>
+          </select>
+          <div
+            id="payment-method-image"
+            style="text-align: center; margin-top: 18px"
+          ></div>
+        </div>
+        <div class="form-group">
+          <label for="passport-upload">
+            <%= reserveData?.passportUploadLabel || "ارفاق صورة جواز السفر" %>
+            <span class="required">*</span>
+          </label>
+          <input
+            type="file"
+            id="passport-upload"
+            name="passport_image"
+            accept="image/*"
+            required
+            class="file-input"
+          />
+        </div>
+                  <div class="form-group" id="ticket-upload-group">
+          <label for="ticket-upload" id="ticket-upload-label">
+            <%= reserveData?.ticketUploadLabel || "ارفاق صورة تذكرة السفر" %>
+            <span class="required">*</span>
+          </label>
+          <input
+            type="file"
+            id="ticket-upload"
+            name="travel_ticket_image"
+            accept="image/*"
+            class="file-input"
+          />
+        </div>
+         <div class="form-group" id="visa-upload-group">
+          <label for="ticket-upload" id="visa-upload-label">
+            <%= reserveData?.ticketUploadLabel2 || " ارفاق صور visa" %>
+            <span class="required">*</span>
+          </label>
+          <input
+            type="file"
+            id="visa-upload"
+            name="confirm_identity_image"
+            accept="image/*"
+            class="file-input"
+          />
+        </div>
+        <div class="form-submit">
+          <button id="finalSubmitBtn" type="submit">
+            <%= reserveData?.submitButtonText || "ارسال الطلب" %>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div
+      id="loading-overlay"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.85);
+        z-index: 99999;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div class="loader-animation">
+        <div class="spinner"></div>
+        <div style="margin-top: 18px; font-size: 1.2em; color: #079270">
+          جاري الإرسال...
+        </div>
+      </div>
+    </div>
+    <script>
+      const travelSelect = document.getElementById("travel-type");
+        const value = travelSelect.value
+        console.log(value)
+        if(value === "بري") {
+          document.getElementById("ticket-upload-group").style.display = "none";
+        }else {
+          document.getElementById("visa-upload-group").style.display = "none";
+        } 
+      travelSelect.addEventListener("input", () => {
+        const value = travelSelect.value
+        if(value === "بري") {
+          document.getElementById("ticket-upload-group").style.display = "none";
+                    document.getElementById("visa-upload-group").style.display = "flex";
+                    document.getElementById("ticket-upload").value = ""
+
+        }else {
+          document.getElementById("visa-upload-group").style.display = "none";
+                    document.getElementById("ticket-upload-group").style.display = "flex";
+                                  document.getElementById("visa-upload").value = ""
+
+        }   
+      })
+      const agreeCheck = document.getElementById("agree-check");
+      const nextBtn = document.getElementById("next-btn");
+      const step1Tab = document.getElementById("step1-tab");
+      const step2Tab = document.getElementById("step2-tab");
+      const step1Content = document.getElementById("step1-content");
+      const step2Content = document.getElementById("step2-content");
+
+      agreeCheck.addEventListener("change", () => {
+        nextBtn.disabled = !agreeCheck.checked;
+      });
+
+      nextBtn.addEventListener("click", () => {
+        step1Tab.classList.remove("active");
+        step2Tab.classList.add("active");
+        step1Content.classList.add("hidden");
+        step2Content.classList.remove("hidden");
+      });
+
+      step1Tab.addEventListener("click", () => {
+        step1Tab.classList.add("active");
+        step2Tab.classList.remove("active");
+        step1Content.classList.remove("hidden");
+        step2Content.classList.add("hidden");
+      });
+
+      step2Tab.addEventListener("click", () => {
+        if (!agreeCheck.checked) return;
+        step1Tab.classList.remove("active");
+        step2Tab.classList.add("active");
+        step1Content.classList.add("hidden");
+        step2Content.classList.remove("hidden");
+      });
+      // function updateUploadLabel() {
+      //   const type = document.getElementById("travel-type").value;
+      //   const label = document.getElementById("ticket-upload-label");
+      //   label.innerHTML =
+      //     (type === "بري" ? "ارفاق صورة الفيزا" : "ارفاق صورة تذكرة السفر") +
+      //     ' <span class="required">*</span>';
+      // }
+      // Only run on mobile
+      if (window.innerWidth <= 768) {
+        // Find the banned countries <ul> (second <ul> in #step1-content)
+        const step1Content = document.getElementById("step1-content");
+        if (step1Content) {
+          const uls = step1Content.querySelectorAll("ul");
+          if (uls.length > 1) {
+            const bannedUl = uls[1];
+            const items = Array.from(bannedUl.children);
+            if (items.length > 0) {
+              // Split into two columns: 4 right, 3 left (or as close as possible)
+              const col1 = items.slice(0, 4);
+              const col2 = items.slice(4);
+
+              // Create container
+              const columnsDiv = document.createElement("div");
+              columnsDiv.style.display = "flex";
+              columnsDiv.style.flexDirection = "row";
+              columnsDiv.style.justifyContent = "space-between";
+              columnsDiv.style.gap = "1rem";
+
+              // Create column 1 (right)
+              const col1Ul = document.createElement("ul");
+              col1Ul.style.listStyleType = "disc";
+              col1Ul.style.paddingRight = "1.5rem";
+              col1.forEach((li) => col1Ul.appendChild(li.cloneNode(true)));
+
+              // Create column 2 (left)
+              const col2Ul = document.createElement("ul");
+              col2Ul.style.listStyleType = "disc";
+              col2Ul.style.paddingRight = "1.5rem";
+              col2.forEach((li) => col2Ul.appendChild(li.cloneNode(true)));
+
+              // Add columns to container (right first for RTL)
+              columnsDiv.appendChild(col1Ul);
+              columnsDiv.appendChild(col2Ul);
+
+              // Replace original <ul> with columns
+              bannedUl.parentNode.replaceChild(columnsDiv, bannedUl);
+            }
+          }
+        }
+      }
+    </script>
+    <script>
+      // Payment method images from server
+      const form = document.querySelector(".form-container");
+      form.addEventListener("submit", function (event) {
+        event.preventDefault()
+        const countryCode = document.querySelector("#countryCodeSelect").value;
+        if(countryCode === "custom") {
+          form.submit()
+        }else {
+          const phoneInput = document.querySelector("#phone");
+          const phoneValue = phoneInput.value.trim();
+          if (phoneValue.startsWith("0")) {
+            phoneInput.value = countryCode + phoneValue.slice(1);
+          } else if (!phoneValue.startsWith(countryCode)) {
+            phoneInput.value = countryCode + phoneValue;
+          }
+          form.submit();
+        }
+      });
+      const paymentMethodImages = {
+        "ماستر كارد الرافدين": "<%= reserveData?.paymentImages?.master %>",
+        "مصرف العراق الأول FIB": "<%= reserveData?.paymentImages?.fib %>",
+        "زين كاش": "<%= reserveData?.paymentImages?.zain %>",
+      };
+
+      function showPaymentImage(val) {
+        const imgDiv = document.getElementById("payment-method-image");
+        if (paymentMethodImages[val]) {
+          imgDiv.innerHTML = `<img src="${paymentMethodImages[val]}" alt="صورة طريقة الدفع" style="max-width:220px;max-height:120px;border-radius:8px;box-shadow:0 2px 8px #0002;">`;
+        } else {
+          imgDiv.innerHTML = "";
+        }
+      }
+
+      const paymentSelect = document.getElementById("payment-method");
+      paymentSelect.addEventListener("change", function () {
+        showPaymentImage(this.value);
+      });
+      showPaymentImage(paymentSelect.value);
+    </script>
+    <script>
+      document
+        .querySelector(".form-container")
+        .addEventListener("submit", function () {
+          document.getElementById("loading-overlay").style.display = "flex";
+        });
+    </script>
+    <script>
+document.getElementById('countryCodeSelect').addEventListener('change', function() {
+  var code = this.value;
+  var phoneInput = document.getElementById('phone');
+  if (code && code !== 'custom') {
+    // Remove any existing country code at the start and any leading zero
+                              phoneInput.placeholder = "";
+
+  } else if (code === 'custom') {
+    phoneInput.value = '';
+    phoneInput.placeholder = "أدخل رقمك مع رمز الدولة";
+    phoneInput.focus();
+  }
+});
+</script>
+  </body>
+</html>

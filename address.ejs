@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>شريط التنقل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+        <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <style>
+
+body {
+  margin: 0;
+  font-family:  sans-serif;
+  background-color: #f9f9f9;
+}
+
+.adress {
+  color: #18bba4;
+  padding: 2rem 1.5rem 1rem;
+  font-size: 2rem;
+  text-align: center;
+  width: 100%;
+}
+
+/* Everything takes full width */
+.full-width-section {
+  width: 100%;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* Double Button */
+.double-button {
+  display: flex;
+  background-color: #f2f2f2;
+  border-radius: 12px;
+  font-size: 18px;
+  height: 64px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.double-button a {
+  flex: 1;
+  text-align: center;
+  line-height: 64px;
+  text-decoration: none;
+  color: black;
+  transition: 0.3s;
+}
+
+.double-button a:hover {
+  color: #18bba4;
+}
+
+/* Search + Buttons Group */
+.search-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.search {
+  position: relative;
+  flex-grow: 1;
+  min-width: 200px;
+}
+
+.search input {
+  width: 100%;
+  padding: 18px 48px 18px 16px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  font-size: 18px;
+  height: 64px;
+  background-color: white;
+}
+
+.search i {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 18px;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.buttons button {
+  padding: 0 28px;
+  font-size: 18px;
+  height: 64px;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s ease-in-out;
+}
+
+.search-btn {
+  background-color: #18bba4;
+  color: white;
+  border: none;
+}
+
+.search-btn:hover {
+  background-color: #15a494;
+}
+
+.reset {
+  background-color: white;
+  color: #18bba4;
+  border: 1px solid #18bba4;
+}
+
+.reset:hover {
+  background-color: #f2f2f2;
+}
+
+/* Dropdowns */
+.dropdowns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.dropdown-container {
+  flex: 1;
+  min-width: 200px;
+}
+
+select {
+  width: 100%;
+  height: 64px;
+  padding: 18px 20px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  font-size: 18px;
+  background: white;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg fill='%23333' height='16' viewBox='0 0 24 24' width='16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 16px center;
+  background-size: 16px;
+  padding-right: 48px;
+}
+
+/* Map */
+#map {
+  width: 100%;
+  height: 500px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 2rem;
+  z-index: 50 !important;
+}
+.full-width-section {
+  width: 100%;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* Limit width on large screens */
+@media (min-width: 1440px) {
+  .full-width-section {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .search-group {
+    flex-direction: column;
+  }
+
+  .buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .buttons button {
+    width: 100%;
+  }
+
+  .dropdowns {
+    flex-direction: column;
+  }
+
+  .dropdown-container {
+    width: 100%;
+  }
+
+  #map {
+    height: 70vw;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <%-include("navbar")%>
+
+   <div class="adress">
+  <h1>فروعنا و وكلائنا</h1>
+</div>
+  <div class="dropdowns">
+    <div class="dropdown-container">
+<select id="citySelect">
+  <option value="">اختر المحافظة</option>
+  <option value="baghdad">بغداد</option>
+  <option value="najaf">النجف</option>
+  <option value="basra">البصرة</option>
+  <option value="karbala">كربلاء</option>
+</select>
+
+    </div>
+
+  </div>
+
+  <div id="map"></div>
+</div>
+
+
+
+    <%- include("footer")%>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <script>
+  const locationsByCity = {
+    baghdad: [
+      { name: "المنصور تاون سنتر الطابق الارضي", coords: [33.3152, 44.3661] },
+    ],
+    najaf: [
+      { name: "النجف شارع الروان", coords: [32.0005, 44.3356] },
+    ],
+    basra: [
+      { name: "البصرة الجزئر قرب شنشل مول", coords: [30.5085, 47.7835] },
+    ],
+    karbala: [
+      { name: "كربلاء حي النقيب قرب جسر الضريبه", coords: [32.6160, 44.0249] },
+    ],
+  };
+
+  const defaultCoords = [33.3128, 44.3615];
+  const map = L.map("map").setView(defaultCoords, 13);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+  let markers = [];
+
+  function clearMarkers() {
+    markers.forEach(marker => map.removeLayer(marker));
+    markers = [];
+  }
+
+  document.getElementById("citySelect").addEventListener("change", function () {
+    const city = this.value;
+    clearMarkers();
+
+    if (locationsByCity[city]) {
+      const cityLocations = locationsByCity[city];
+      map.setView(cityLocations[0].coords, 13);
+      cityLocations.forEach(loc => {
+        const marker = L.marker(loc.coords).addTo(map).bindPopup(loc.name);
+        markers.push(marker);
+      });
+    }
+  });
+</script>
+
+
+  </body>
+</html>
+

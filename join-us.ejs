@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إنضم إلينا</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* === JOIN US HERO SECTION === */
+      .joinus {
+        position: relative;
+        height: 60vh;
+        display: flex;
+        align-items: center;
+        padding: 0 5%;
+        color: white;
+        width: 100%;
+        background-image: url("/images/join_us.jpg");
+        background-size: cover;
+        background-position: center;
+        overflow: hidden;
+      }
+
+      .joinus::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5); /* dark overlay */
+        z-index: 1;
+      }
+
+      .joinus .text {
+        position: relative; /* so it appears above the overlay */
+        z-index: 2;
+        max-width: 600px;
+        width: 100%;
+      }
+
+      .joinus .text h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .joinus .text p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+      }
+
+      /* === FORM SECTION === */
+      .form-section {
+        padding: 3rem 5%;
+        background-color: #fff;
+        width: 100%;
+      }
+
+      .form-section h2 {
+        font-size: 1.6rem;
+        color: #1abc9c;
+        margin-bottom: 1.5rem;
+      }
+
+      .form-section h2 i {
+        margin-left: 10px;
+      }
+
+      .form-columns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        width: 100%;
+      }
+
+      .column-1,
+      .column-2 {
+        flex: 1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        width: 100%;
+      }
+
+      .form-group {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-width: 0;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 0.75rem;
+        font-size: 1rem;
+      }
+
+      .upload-box {
+        width: 100%;
+      }
+
+      .upload-label {
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+
+      .upload-label span {
+        color: red;
+      }
+
+      .upload-drop {
+        border: 2px dashed #aaa;
+        border-radius: 10px;
+        padding: 2rem;
+        text-align: center;
+        cursor: pointer;
+        color: #777;
+        transition: 0.3s;
+        height: 200px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+        word-break: break-word;
+      }
+
+      .upload-drop:hover {
+        background: #f9f9f9;
+      }
+
+      .upload-drop i {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .form-submit {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 20px;
+      }
+
+      .form-submit button {
+        background-color: #1abc9c;
+        color: white;
+        padding: 0.75rem 2rem;
+        border: none;
+        border-radius: 999px;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .form-submit button:hover {
+        background-color: #27ae60;
+      }
+
+      label {
+        font-weight: bold;
+      }
+
+      /* === RESPONSIVE FIXES === */
+      @media (max-width: 768px) {
+        .joinus {
+          padding: 2rem 1rem;
+          text-align: center;
+          justify-content: center;
+          height: auto;
+        }
+
+        .joinus .text h1 {
+          font-size: 2rem;
+        }
+
+        .joinus .text p {
+          font-size: 1rem;
+        }
+
+        .form-columns {
+          flex-direction: column;
+        }
+
+        .column-1,
+        .column-2 {
+          flex-direction: column;
+        }
+
+        .upload-drop {
+          padding: 1.5rem;
+          height: auto;
+        }
+
+        .form-submit {
+          justify-content: center;
+        }
+      }
+      .upload-drop {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .upload-drop img {
+        display: block;
+        margin-top: 10px;
+        border-radius: 10px;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <%- include("navbar") %>
+
+    <section class="joinus">
+      <div class="text">
+        <h1>إنضم إلينا</h1>
+        <p>
+          سنقوم بمراجعة طلبك وسنتواصل معك في حال تطابق مؤهلاتك مع الشواغر
+          المتاحة. فرصتك القادمة تبدأ هنا — قدم الآن!
+        </p>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2><i class="fas fa-bars"></i> قدم الآن :</h2>
+
+      <form action="/join-us" method="POST" enctype="multipart/form-data">
+        <div class="form-columns">
+          <div class="column-1">
+            <div class="form-group">
+              <label>اسمك الكامل:</label>
+              <input name="name" type="text" placeholder="   الاسم" required />
+            </div>
+
+            <div class="form-group">
+              <label>رقم الهاتف</label>
+              <input
+                name="phoneNumber"
+                type="text"
+                placeholder="    +123456798"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="column-2">
+            <div class="form-group">
+              <label>المنصب الوظيفي:</label>
+              <input
+                name="jobTitle"
+                type="text"
+                placeholder="   كاشير"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>البريد الإلكتروني:</label>
+              <input
+                name="email"
+                type="email"
+                placeholder="example@gmail.com"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-columns">
+          <div class="form-group upload-box">
+            <label class="upload-label">حمل سيرتك الذاتية <span>*</span></label>
+            <label for="upload" class="upload-drop" id="uploadBox">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <div class="upload-text">حمل سيرتك الذاتية</div>
+              <input
+                type="file"
+                id="upload"
+                name="image"
+                accept="image/*,.pdf"
+                required
+                hidden
+              />
+            </label>
+          </div>
+          ا
+        </div>
+
+        <div class="form-submit">
+          <button type="submit">إرسال <i class="fas fa-arrow-left"></i></button>
+        </div>
+      </form>
+    </section>
+    <%- include("footer")%>
+
+    <script>
+      const uploadInput = document.getElementById("upload");
+      const uploadBox = document.getElementById("uploadBox");
+      const uploadText = uploadBox.querySelector(".upload-text");
+      const uploadIcon = uploadBox.querySelector("i");
+
+      uploadInput.addEventListener("change", function () {
+        const file = this.files[0];
+
+        // Clear old preview if it exists
+        const oldPreview = uploadBox.querySelector("img");
+        if (oldPreview) oldPreview.remove();
+
+        if (file && file.type.startsWith("image/")) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            img.style.maxHeight = "150px";
+            img.style.borderRadius = "10px";
+            img.style.marginTop = "10px";
+            img.style.objectFit = "cover";
+            img.style.maxWidth = "100%";
+
+            uploadBox.appendChild(img);
+            uploadIcon.style.display = "none";
+            uploadText.style.display = "none";
+          };
+          reader.readAsDataURL(file);
+        } else {
+          alert("يرجى تحميل صورة فقط (PNG, JPG, أو JPEG).");
+        }
+      });
+    </script>
+  </body>
+</html>

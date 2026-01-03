@@ -1,0 +1,68 @@
+<%if(success.length){%>
+  <div class="flash-message success">
+  <span class="icon">✔</span>
+  <span>تمت العملية</span>
+</div>
+  <%}%>
+  <%if(error.length){%>
+    <div class="flash-message error">
+  <span class="icon">✖</span>
+  <span><%=error%></span>
+</div>
+  <%}%>
+
+
+
+<style>
+.flash-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-size: 1.1rem;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 10px auto;
+  max-width: 300px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  direction: rtl;
+  text-align: right;
+}
+
+.flash-message .icon {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.flash-message.success {
+  background-color: #e7f7ed;
+  color: #2f855a;
+  border: 1px solid #38a169;
+}
+
+.flash-message.success .icon {
+  color: #38a169;
+}
+
+.flash-message.error {
+  background-color: #fdecea;
+  color: #c53030;
+  border: 1px solid #e53e3e;
+}
+
+.flash-message.error .icon {
+  color: #e53e3e;
+}
+.flash-message {
+  animation: fadeOut 5s forwards;
+}
+.flash-message {
+  animation: fadeOut 5s forwards;
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; display: none; }
+}
+</style>

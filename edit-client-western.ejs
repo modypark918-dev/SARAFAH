@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تعديل عناوين إيصال الحجز</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f7fa 0%, #f5f5f5 100%);
+      padding: 40px 0;
+      color: #222;
+      min-height: 100vh;
+    }
+
+    .edit-labels-container {
+      max-width: 600px;
+      margin: 32px auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px 26px 24px 26px;
+      box-shadow: 0 8px 32px 0 rgba(44, 62, 80, 0.13);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 28px;
+      color: #0a6c7a;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: #1abc9c;
+      font-size: 1.02rem;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1.5px solid #e0e0e0;
+      background: #fafdff;
+      font-size: 1rem;
+      box-sizing: border-box;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border: 1.5px solid #1abc9c;
+      outline: none;
+      box-shadow: 0 2px 8px #1abc9c22;
+    }
+
+    textarea {
+      min-height: 40px;
+      resize: vertical;
+    }
+
+    button {
+      display: block;
+      margin: 36px auto 0;
+      padding: 13px 44px;
+      font-size: 1.08rem;
+      border: none;
+      border-radius: 7px;
+      background: linear-gradient(90deg, #1abc9c 60%, #0a6c7a 100%);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #1abc9c22;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #0a6c7a 60%, #1abc9c 100%);
+      box-shadow: 0 4px 16px #1abc9c33;
+    }
+
+    @media (max-width: 700px) {
+      .edit-labels-container {
+        padding: 16px 4vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="edit-labels-container">
+    <%-include("flash")%>
+    <h1>تعديل عناوين إيصال الحجز</h1>
+    <form action="/admin/western-receipt" method="POST">
+      <div class="form-group">
+        <label for="title">عنوان الإيصال:</label>
+        <input type="text" id="title" name="title" value="<%= receipt?.title || '' %>">
+      </div>
+      <div class="form-group">
+        <label for="senderNameLabel">الاسم:</label>
+        <input type="text" id="senderNameLabel" name="senderNameLabel" value="<%= receipt?.senderNameLabel || '' %>">
+      </div>
+      <div class="form-group">
+        <label for="reservationNumberLabel">رقم الحجز:</label>
+        <input type="text" id="reservationNumberLabel" name="reservationNumberLabel" value="<%= receipt?.reservationNumberLabel || '' %>">
+      </div>
+      <div class="form-group">
+        <label for="dateLabel">التاريخ:</label>
+        <input type="text" id="dateLabel" name="dateLabel" value="<%= receipt?.dateLabel || '' %>">
+      </div>
+      <div class="form-group">
+        <label for="methodLabel">طريقة الدفع:</label>
+        <input type="text" id="methodLabel" name="methodLabel" value="<%= receipt?.methodLabel || '' %>">
+      </div>
+      <div class="form-group">
+        <label for="toCountryLabel">بلد الوجهة:</label>
+        <input type="text" id="toCountryLabel" name="toCountryLabel" value="<%= receipt?.toCountryLabel || '' %>">
+      </div>
+      <div class="form-group">
+        <label for="amountLabel">المبلغ:</label>
+        <input type="text" id="amountLabel" name="amountLabel" value="<%= receipt?.amountLabel || '' %>">
+      </div>
+      <div class="form-group">
+        <label for="phoneLabel">الهاتف:</label>
+        <input type="text" id="phoneLabel" name="phoneLabel" value="<%= receipt?.phoneLabel || '' %>">
+      </div>
+      <div class="form-group">
+        <label for="note1">ملاحظة 1:</label>
+        <textarea id="note1" name="note1"><%= receipt?.note1 || '' %></textarea>
+      </div>
+      <div class="form-group">
+        <label for="note2">ملاحظة 2:</label>
+        <textarea id="note2" name="note2"><%= receipt?.note2 || '' %></textarea>
+      </div>
+      <button type="submit">حفظ التعديلات</button>
+    </form>
+  </div>
+</body>
+</html>
